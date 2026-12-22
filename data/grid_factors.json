@@ -4,7 +4,7 @@
     "region": "CAMX",
     "co2e_lb_per_mwh": 430.0,
     "grid_factor_lb_per_mwh": 430.0,
-    "source_agency": "EPA eGRID with 2023 Data, Revision 2 (released June 12, 2025), Subregion Total Output Emission Rates",
+    "source_agency": "EPA eGRID with 2023 Data, Revision 2 (released June 12, 2025), Summary Tables Table 1: Subregion Output Emission Rates (CO2e, total output)",
     "note": "Replaces prior 'Legacy repository baseline' placeholder (400.0 lb/MWh). Sourced from EPA's official eGRID Summary Data table, current release."
   },
   "RFCW": {
@@ -12,7 +12,7 @@
     "region": "RFCW",
     "co2e_lb_per_mwh": 916.1,
     "grid_factor_lb_per_mwh": 916.1,
-    "source_agency": "EPA eGRID with 2023 Data, Revision 2 (released June 12, 2025), Subregion Total Output Emission Rates",
+    "source_agency": "EPA eGRID with 2023 Data, Revision 2 (released June 12, 2025), Summary Tables Table 1: Subregion Output Emission Rates (CO2e, total output)",
     "note": "RFC West. Indiana remapped from MROE (MRO East, 1,405.0) to RFCW; the City of Bloomington, IN GHG inventory also uses the RFC West subregion."
   },
   "ECCC_QC": {
@@ -30,7 +30,7 @@
     "region": "ERCT",
     "co2e_lb_per_mwh": 736.6,
     "grid_factor_lb_per_mwh": 736.6,
-    "source_agency": "EPA eGRID with 2023 Data, Revision 2 (released June 12, 2025), Subregion Total Output Emission Rates",
+    "source_agency": "EPA eGRID with 2023 Data, Revision 2 (released June 12, 2025), Summary Tables Table 1: Subregion Output Emission Rates (CO2e, total output)",
     "note": "Replaces prior 'TRE' key (500.0 lb/MWh placeholder, non-standard acronym -- not a real eGRID subregion code). ERCT ('ERCOT All') is the correct current EPA eGRID subregion covering Texas."
   },
   "NWPP": {
@@ -38,7 +38,7 @@
     "region": "NWPP",
     "co2e_lb_per_mwh": 635.3,
     "grid_factor_lb_per_mwh": 635.3,
-    "source_agency": "EPA eGRID with 2023 Data, Revision 2 (released June 12, 2025), Subregion Total Output Emission Rates",
+    "source_agency": "EPA eGRID with 2023 Data, Revision 2 (released June 12, 2025), Summary Tables Table 1: Subregion Output Emission Rates (CO2e, total output)",
     "note": "Corrected from 635.0 to 635.3 to match eGRID2023 Rev 2 Table 1 (CO2e total output rate; CO2 631.7)."
   },
   "NB": {
@@ -86,7 +86,7 @@
     "region": "US",
     "co2e_lb_per_mwh": 770.9,
     "grid_factor_lb_per_mwh": 770.9,
-    "source_agency": "EPA eGRID with 2023 Data, Revision 2 (released June 12, 2025), U.S. Total Output Emission Rate",
+    "source_agency": "EPA eGRID with 2023 Data, Revision 2 (released June 12, 2025), Summary Tables Table 1: Subregion Output Emission Rates, U.S. row (CO2e, total output)",
     "note": "Used only for hydrogen liquefaction emissions in the delivered-liquid pathway."
   }
 }
