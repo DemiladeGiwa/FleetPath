@@ -152,10 +152,10 @@ class TrackedDict(dict):
 def _label_for(param_id: str) -> str:
     if param_id in PARAM_LABELS:
         return PARAM_LABELS[param_id]
-    if param_id.startswith("REF_EM_"):
-        # Grid factor entries (REF_EM_EGRID_<SUBREGION> / REF_EM_ECCC_<PROV>)
-        # are only ever reached passively via TrackedDict — the subregion
-        # code is the final underscore-separated token of the param_id.
+    if param_id.startswith("GRID_FACTOR_"):
+        # Grid factor entries (GRID_FACTOR_<SUBREGION>, GRID_FACTOR_ECCC_<PROV>)
+        # are only reached passively via TrackedDict; the region code is the
+        # final underscore-separated token of the param_id.
         subregion = param_id.rsplit("_", 1)[-1]
         return f"Regional Grid Emissions Factor — {subregion}"
     return param_id.replace("_", " ").title()
@@ -353,7 +353,7 @@ def get_static_assumptions(fuel_type: str, inputs: FleetInputPayload) -> List[As
     if fuel_type in ("bev", "hydrogen", "cng"):
         entries.append(_engine_constant_entry("infra_lifespan_years"))
 
-    # Note: the regional grid emissions factor (REF_EM_EGRID_* / REF_EM_ECCC_*)
+    # Note: the regional grid emissions factor (GRID_FACTOR_*)
     # consulted by the bev/hydrogen pathways is NOT listed here — it is a
     # live dict read (via get_grid_factor_lb_per_mwh) and is already
     # captured by passive TrackedDict tracking, so listing it again here

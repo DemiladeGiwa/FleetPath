@@ -575,8 +575,7 @@ def _calc_cng_pathway(inputs: FleetInputPayload) -> Dict[str, Any]:
     fleet = inputs.fleet
     vt = fleet.vehicle_type
 
-    region_info = _resolve_region(inputs.region.state_prov)
-    is_canadian = region_info.get("country") == "CA"
+    _, _, is_canadian = _region_flags(inputs)
 
     from .assumptions_tracker import tracked_fx_conversion  # local import avoids load-order coupling
 
