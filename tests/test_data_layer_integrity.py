@@ -49,8 +49,8 @@ def test_nb_entries_are_present_and_load_without_schema_errors():
     nb_grid = grid_factors.get("NB")
     assert nb_grid is not None
     assert nb_grid["param_id"] == "GRID_FACTOR_NB"
-    assert nb_grid["co2e_lb_per_mwh"] == 613.4
-    assert nb_grid["co2e_g_per_kwh_native"] == 278.233
+    assert nb_grid["co2e_lb_per_mwh"] == 826.7
+    assert nb_grid["co2e_g_per_kwh_native"] == 375
 
 
 def test_every_crosswalk_entry_resolves_to_existing_grid_factor():

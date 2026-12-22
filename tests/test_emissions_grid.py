@@ -60,14 +60,8 @@ def test_diesel_emissions_are_region_independent():
     quebec_emissions = calculate_all_pathway_emissions(_build_payload("QC"))["diesel"]
     assert indiana_emissions == pytest.approx(quebec_emissions, abs=0.001)
 
-def test_canadian_grid_factors_match_verified_eccc_annex7_values():
-    # DISCLOSED CHANGE (grid-factor sourcing fix): locks in corrected
-    # generation-intensity figures verified against the primary ECCC NIR
-    # Annex 13 workbook (Table A13-5 NB, A13-6 QC, A13-7 ON, A13-10 AB, A13-11 BC, all 2021
-    # data / Part 3 Annex 13). Sourced with real citation, native g/kWh, and
-    # shown lb/MWh conversion.
-    assert get_grid_factor_lb_per_mwh("NB") == pytest.approx(613.4, abs=0.05)
-    assert get_grid_factor_lb_per_mwh("QC") == pytest.approx(2.8, abs=0.05)
-    assert get_grid_factor_lb_per_mwh("ON") == pytest.approx(87.0, abs=0.05)
-    assert get_grid_factor_lb_per_mwh("AB") == pytest.approx(1116.6, abs=0.05)
-    assert get_grid_factor_lb_per_mwh("BC") == pytest.approx(30.9, abs=0.05)
+
+@pytest.mark.parametrize("province,g_per_kwh", [("NB", 375), ("QC", 2.6), ("ON", 73), ("AB", 346), ("BC", 18)])
+def test_canadian_grid_factors_match_eccc_consumption_intensity(province, g_per_kwh):
+    # ECCC Emission Factors and Reference Values v4.0 (September 2026), Table 5.4
+    assert get_grid_factor_lb_per_mwh(province) == pytest.approx(g_per_kwh * 2.20462, abs=0.05)

@@ -89,7 +89,7 @@ def test_missing_payback_years_does_not_throw():
     assert len(pdf_bytes) > 0
 
 
-def test_methodology_footnote_nir_year_matches_grid_factors():
+def test_methodology_footnote_edition_matches_grid_factors():
     import json
     from pathlib import Path
     from api.report_generator import _METHODOLOGY_FOOTNOTE
@@ -102,12 +102,11 @@ def test_methodology_footnote_nir_year_matches_grid_factors():
     ]
     assert len(ca_sources) > 0
 
-    # Ensure footnote cites the same NIR report edition and time period as grid_factors.json
-    assert "National Inventory Report 2023" in _METHODOLOGY_FOOTNOTE
-    assert "NIR 1990-2021" in _METHODOLOGY_FOOTNOTE
+    assert "Emission Factors and Reference Values v4.0" in _METHODOLOGY_FOOTNOTE
+    assert "NIR 1990-2024" in _METHODOLOGY_FOOTNOTE
     for source in ca_sources:
-        if "NIR 1990-2021" in source:
-            assert "National Inventory Report 2023" in source
+        assert "Emission Factors and Reference Values v4.0" in source
+        assert "National Inventory Report 1990-2024" in source
 
 
 def test_fleet_profile_and_payback_labels_in_pdf():

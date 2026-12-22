@@ -47,7 +47,7 @@ def _expected_electrolyzer_capex_cad(state_prov: str) -> float:
     return kw * oe["electrolyzer_installed_capex_usd_per_kw"]["default"] * oe["electrolyzer_small_scale_capex_multiplier"]["default"] * _FX_RATES["usd_to_cad"]["value"]
 
 
-@pytest.mark.parametrize("province,expected_rate", [("QC", 0.40), ("BC", 0.25), ("ON", 0.15), ("NB", 0.0), ("AB", 0.0)])
+@pytest.mark.parametrize("province,expected_rate", [("QC", 0.40), ("BC", 0.25), ("ON", 0.0), ("NB", 0.0), ("AB", 0.0)])
 def test_itc_tier_follows_modeled_carbon_intensity_for_corporate_owner(province, expected_rate):
     corp = _onsite(province, "private_contractor")
     public = _onsite(province, "school_district")
@@ -82,8 +82,8 @@ def test_itc_not_applied_in_us():
 
 
 def test_modeled_ci_uses_57_5_kwh_per_kg_and_grid_factor():
-    # QC: 57.5 kWh/kg x 2.8 lb/MWh -> 0.073 kg CO2e/kg H2
-    assert electrolysis_carbon_intensity_kg_per_kg("QC") == pytest.approx(57.5 * 2.8 / 1000 * 0.45359237, rel=1e-9)
+    # QC: 57.5 kWh/kg x 5.7 lb/MWh -> 0.149 kg CO2e/kg H2
+    assert electrolysis_carbon_intensity_kg_per_kg("QC") == pytest.approx(57.5 * 5.7 / 1000 * 0.45359237, rel=1e-9)
 
 
 def test_pathway_reports_chosen_supply_and_its_credit():

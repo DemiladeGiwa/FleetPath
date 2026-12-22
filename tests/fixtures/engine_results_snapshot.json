@@ -8,11 +8,11 @@
   },
   "scenarios": {
     "AB/school_bus_typeC": {
-      "grid_factor_lb_per_mwh": 1116.6,
+      "grid_factor_lb_per_mwh": 762.8,
       "verdict": {
-        "winner_pathway": "cng",
+        "winner_pathway": "bev",
         "payback_years": null,
-        "emissions_reduction_pct": 33.3
+        "emissions_reduction_pct": 58.3
       },
       "pathways": {
         "diesel": {
@@ -34,7 +34,7 @@
           "opex_fuel": 19632.96,
           "opex_maintenance": 31690.75,
           "incentives_applied": 0.0,
-          "lifecycle_co2e_tons": 123.987,
+          "lifecycle_co2e_tons": 84.701,
           "hydrogen_supply": null
         },
         "hydrogen": {
@@ -45,7 +45,7 @@
           "opex_fuel": 52294.41,
           "opex_maintenance": 51023.62,
           "incentives_applied": 0.0,
-          "lifecycle_co2e_tons": 330.251,
+          "lifecycle_co2e_tons": 225.61,
           "hydrogen_supply": "onsite_electrolysis"
         },
         "cng": {
@@ -73,11 +73,11 @@
       }
     },
     "AB/transit_short_haul": {
-      "grid_factor_lb_per_mwh": 1116.6,
+      "grid_factor_lb_per_mwh": 762.8,
       "verdict": {
-        "winner_pathway": "biodiesel",
+        "winner_pathway": "bev",
         "payback_years": null,
-        "emissions_reduction_pct": 18.3
+        "emissions_reduction_pct": 65.8
       },
       "pathways": {
         "diesel": {
@@ -99,7 +99,7 @@
           "opex_fuel": 21827.23,
           "opex_maintenance": 115242.6,
           "incentives_applied": 0.0,
-          "lifecycle_co2e_tons": 137.844,
+          "lifecycle_co2e_tons": 94.168,
           "hydrogen_supply": null
         },
         "hydrogen": {
@@ -110,7 +110,7 @@
           "opex_fuel": 71352.82,
           "opex_maintenance": 148094.14,
           "incentives_applied": 0.0,
-          "lifecycle_co2e_tons": 450.61,
+          "lifecycle_co2e_tons": 307.832,
           "hydrogen_supply": "onsite_electrolysis"
         },
         "cng": {
@@ -138,11 +138,11 @@
       }
     },
     "BC/school_bus_typeC": {
-      "grid_factor_lb_per_mwh": 30.9,
+      "grid_factor_lb_per_mwh": 39.7,
       "verdict": {
         "winner_pathway": "bev",
         "payback_years": null,
-        "emissions_reduction_pct": 98.6
+        "emissions_reduction_pct": 98.2
       },
       "pathways": {
         "diesel": {
@@ -164,7 +164,7 @@
           "opex_fuel": 17176.8,
           "opex_maintenance": 31690.75,
           "incentives_applied": 0.0,
-          "lifecycle_co2e_tons": 2.859,
+          "lifecycle_co2e_tons": 3.674,
           "hydrogen_supply": null
         },
         "hydrogen": {
@@ -175,7 +175,7 @@
           "opex_fuel": 52288.2,
           "opex_maintenance": 50011.81,
           "incentives_applied": 0.0,
-          "lifecycle_co2e_tons": 8.704,
+          "lifecycle_co2e_tons": 11.183,
           "hydrogen_supply": "onsite_electrolysis"
         },
         "cng": {
@@ -203,11 +203,11 @@
       }
     },
     "BC/transit_short_haul": {
-      "grid_factor_lb_per_mwh": 30.9,
+      "grid_factor_lb_per_mwh": 39.7,
       "verdict": {
         "winner_pathway": "bev",
         "payback_years": null,
-        "emissions_reduction_pct": 98.8
+        "emissions_reduction_pct": 98.5
       },
       "pathways": {
         "diesel": {
@@ -229,7 +229,7 @@
           "opex_fuel": 19096.56,
           "opex_maintenance": 115242.6,
           "incentives_applied": 0.0,
-          "lifecycle_co2e_tons": 3.179,
+          "lifecycle_co2e_tons": 4.084,
           "hydrogen_supply": null
         },
         "hydrogen": {
@@ -240,7 +240,7 @@
           "opex_fuel": 71344.34,
           "opex_maintenance": 146713.58,
           "incentives_applied": 0.0,
-          "lifecycle_co2e_tons": 11.876,
+          "lifecycle_co2e_tons": 15.258,
           "hydrogen_supply": "onsite_electrolysis"
         },
         "cng": {
@@ -528,11 +528,11 @@
       }
     },
     "NB/school_bus_typeC": {
-      "grid_factor_lb_per_mwh": 613.4,
+      "grid_factor_lb_per_mwh": 826.7,
       "verdict": {
-        "winner_pathway": "bev",
+        "winner_pathway": "cng",
         "payback_years": null,
-        "emissions_reduction_pct": 66.5
+        "emissions_reduction_pct": 33.3
       },
       "pathways": {
         "diesel": {
@@ -554,7 +554,7 @@
           "opex_fuel": 27246.24,
           "opex_maintenance": 31690.75,
           "incentives_applied": 0.0,
-          "lifecycle_co2e_tons": 68.112,
+          "lifecycle_co2e_tons": 91.796,
           "hydrogen_supply": null
         },
         "hydrogen": {
@@ -565,7 +565,7 @@
           "opex_fuel": 72573.17,
           "opex_maintenance": 51023.62,
           "incentives_applied": 0.0,
-          "lifecycle_co2e_tons": 181.422,
+          "lifecycle_co2e_tons": 244.509,
           "hydrogen_supply": "onsite_electrolysis"
         },
         "cng": {
@@ -593,11 +593,11 @@
       }
     },
     "NB/transit_short_haul": {
-      "grid_factor_lb_per_mwh": 613.4,
+      "grid_factor_lb_per_mwh": 826.7,
       "verdict": {
-        "winner_pathway": "bev",
+        "winner_pathway": "cng",
         "payback_years": null,
-        "emissions_reduction_pct": 72.5
+        "emissions_reduction_pct": 29.4
       },
       "pathways": {
         "diesel": {
@@ -619,7 +619,7 @@
           "opex_fuel": 30291.41,
           "opex_maintenance": 115242.6,
           "incentives_applied": 0.0,
-          "lifecycle_co2e_tons": 75.724,
+          "lifecycle_co2e_tons": 102.056,
           "hydrogen_supply": null
         },
         "hydrogen": {
@@ -630,7 +630,7 @@
           "opex_fuel": 99022.05,
           "opex_maintenance": 148094.14,
           "incentives_applied": 0.0,
-          "lifecycle_co2e_tons": 247.541,
+          "lifecycle_co2e_tons": 333.619,
           "hydrogen_supply": "onsite_electrolysis"
         },
         "cng": {
@@ -658,11 +658,11 @@
       }
     },
     "ON/school_bus_typeC": {
-      "grid_factor_lb_per_mwh": 87.0,
+      "grid_factor_lb_per_mwh": 160.9,
       "verdict": {
         "winner_pathway": "bev",
         "payback_years": null,
-        "emissions_reduction_pct": 95.2
+        "emissions_reduction_pct": 91.2
       },
       "pathways": {
         "diesel": {
@@ -684,7 +684,7 @@
           "opex_fuel": 31334.4,
           "opex_maintenance": 31690.75,
           "incentives_applied": 0.0,
-          "lifecycle_co2e_tons": 9.66,
+          "lifecycle_co2e_tons": 17.866,
           "hydrogen_supply": null
         },
         "hydrogen": {
@@ -695,7 +695,7 @@
           "opex_fuel": 83462.4,
           "opex_maintenance": 51023.62,
           "incentives_applied": 0.0,
-          "lifecycle_co2e_tons": 25.732,
+          "lifecycle_co2e_tons": 47.589,
           "hydrogen_supply": "onsite_electrolysis"
         },
         "cng": {
@@ -723,11 +723,11 @@
       }
     },
     "ON/transit_short_haul": {
-      "grid_factor_lb_per_mwh": 87.0,
+      "grid_factor_lb_per_mwh": 160.9,
       "verdict": {
         "winner_pathway": "bev",
         "payback_years": null,
-        "emissions_reduction_pct": 96.1
+        "emissions_reduction_pct": 92.8
       },
       "pathways": {
         "diesel": {
@@ -749,7 +749,7 @@
           "opex_fuel": 34836.48,
           "opex_maintenance": 115242.6,
           "incentives_applied": 0.0,
-          "lifecycle_co2e_tons": 10.74,
+          "lifecycle_co2e_tons": 19.863,
           "hydrogen_supply": null
         },
         "hydrogen": {
@@ -760,7 +760,7 @@
           "opex_fuel": 113879.81,
           "opex_maintenance": 148094.14,
           "incentives_applied": 0.0,
-          "lifecycle_co2e_tons": 35.109,
+          "lifecycle_co2e_tons": 64.932,
           "hydrogen_supply": "onsite_electrolysis"
         },
         "cng": {
@@ -788,11 +788,11 @@
       }
     },
     "QC/school_bus_typeC": {
-      "grid_factor_lb_per_mwh": 2.8,
+      "grid_factor_lb_per_mwh": 5.7,
       "verdict": {
         "winner_pathway": "bev",
         "payback_years": null,
-        "emissions_reduction_pct": 99.8
+        "emissions_reduction_pct": 99.7
       },
       "pathways": {
         "diesel": {
@@ -814,7 +814,7 @@
           "opex_fuel": 14271.84,
           "opex_maintenance": 31690.75,
           "incentives_applied": 1250000.0,
-          "lifecycle_co2e_tons": 0.311,
+          "lifecycle_co2e_tons": 0.633,
           "hydrogen_supply": null
         },
         "hydrogen": {
@@ -825,7 +825,7 @@
           "opex_fuel": 38014.52,
           "opex_maintenance": 51023.62,
           "incentives_applied": 0.0,
-          "lifecycle_co2e_tons": 0.828,
+          "lifecycle_co2e_tons": 1.686,
           "hydrogen_supply": "onsite_electrolysis"
         },
         "cng": {
@@ -853,11 +853,11 @@
       }
     },
     "QC/transit_short_haul": {
-      "grid_factor_lb_per_mwh": 2.8,
+      "grid_factor_lb_per_mwh": 5.7,
       "verdict": {
         "winner_pathway": "bev",
         "payback_years": null,
-        "emissions_reduction_pct": 99.9
+        "emissions_reduction_pct": 99.7
       },
       "pathways": {
         "diesel": {
@@ -879,7 +879,7 @@
           "opex_fuel": 15866.93,
           "opex_maintenance": 115242.6,
           "incentives_applied": 0.0,
-          "lifecycle_co2e_tons": 0.346,
+          "lifecycle_co2e_tons": 0.704,
           "hydrogen_supply": null
         },
         "hydrogen": {
@@ -890,7 +890,7 @@
           "opex_fuel": 51868.69,
           "opex_maintenance": 148094.14,
           "incentives_applied": 0.0,
-          "lifecycle_co2e_tons": 1.13,
+          "lifecycle_co2e_tons": 2.3,
           "hydrogen_supply": "onsite_electrolysis"
         },
         "cng": {

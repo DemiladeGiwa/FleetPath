@@ -56,15 +56,12 @@ _FUEL_DISPLAY_NAMES = {
 }
 _PATHWAY_ORDER = ["diesel", "bev", "hydrogen", "cng", "biodiesel"]
 
-# DISCLOSED CHANGE: footnote previously cited NIR 2025 (CY2026), which does not match
-# the NIR 2023 (1990-2021) source actually cited in data/grid_factors.json for every
-# Canadian region. Corrected to match the real underlying citation.
 _METHODOLOGY_FOOTNOTE = (
     "Methodology: Argonne AFLEET 2023 school-bus baselines; NREL transit-bus evaluations (2020) and the "
     "NLR Fuel Cell Electric Bus Status Report 2025; NREL H2A and DOE Hydrogen Program Records 19009, 21002 "
     "and 24005 for hydrogen stations; ANL 2022 hydrogen life-cycle analysis; EPA eGRID 2023 Rev 2 grid "
-    "emission factors (US); Environment and Climate Change Canada National Inventory Report 2023 "
-    "(NIR 1990-2021) provincial grid intensities (Canada). Every figure is in the assumptions registry "
+    "emission factors (US); Environment and Climate Change Canada Emission Factors and Reference Values v4.0 "
+    "(NIR 1990-2024) provincial electricity consumption intensities (Canada). Every figure is in the assumptions registry "
     "with its source. This is a decision-support estimate, not a procurement guarantee."
 )
 

@@ -851,7 +851,7 @@
         "source_agency": "Hydro-Quebec, Comparison of Electricity Prices in Major North American Cities (2025)",
         "source": "Large-power tier (3,060,000 kWh/month, 5,000 kW demand), Halifax, rates in effect April 1, 2025, excl. tax (p.38)"
       },
-      "status": "Not selectable yet: NS grid intensity (ECCC NIR 1990-2021, Part 3, Annex 13 Nova Scotia table, 2021 generation intensity) still to be read from the source."
+      "status": "Not selectable: no crosswalk or grid factor entry. Grid intensity is 628 g CO2e/kWh (ECCC Emission Factors and Reference Values v4.0, September 2026, Table 5.4)."
     }
   }
 }
