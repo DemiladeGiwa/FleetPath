@@ -40,7 +40,8 @@
         "range_high": 160000,
         "unit": "USD/vehicle",
         "param_id": "REF_CAPEX_VEH_DIESEL_BUS",
-        "source": "Argonne ANL AFLEET 2023"
+        "source": "Engineering estimate pending citation",
+        "note": "Midpoint of a planning range. AFLEET Online (2024 edition, read December 2026) lists 125,000 USD."
       },
       "vehicle_transit_usd": {
         "default": 480000,
@@ -57,7 +58,8 @@
         "range_high": 0.25,
         "unit": "USD/mile",
         "param_id": "REF_MAINT_CPM_DIESEL",
-        "source": "Argonne ANL AFLEET 2023"
+        "source": "Engineering estimate pending citation",
+        "note": "Midpoint of a planning range. AFLEET Online (2024 edition, read December 2026) lists 1.17 USD/mile."
       },
       "transit_cost_per_mile_usd": {
         "default": 0.88,
@@ -73,7 +75,8 @@
         "range_high": 7.0,
         "unit": "MPG",
         "param_id": "REF_FE_DIESEL_BUS_MPG",
-        "source": "Argonne ANL AFLEET 2023 / GREET"
+        "source": "Engineering estimate pending citation",
+        "note": "Midpoint of a planning range. AFLEET Online (2024 edition, read December 2026) lists 7.0 MPG."
       },
       "transit_mpg": {
         "default": 4.425,
@@ -101,7 +104,8 @@
         "range_high": 500000,
         "unit": "USD/vehicle",
         "param_id": "REF_CAPEX_VEH_BEV_BUS",
-        "source": "Argonne ANL AFLEET 2023"
+        "source": "Engineering estimate pending citation",
+        "note": "Midpoint of a planning range. AFLEET Online (2024 edition, read December 2026) lists 165,000 USD."
       },
       "vehicle_transit_usd": {
         "default": 887308,
@@ -118,7 +122,8 @@
         "range_high": 0.18,
         "unit": "USD/mile",
         "param_id": "REF_MAINT_CPM_BEV",
-        "source": "Argonne ANL AFLEET 2023"
+        "source": "Engineering estimate pending citation",
+        "note": "Midpoint of a planning range. AFLEET Online (2024 edition, read December 2026) lists 0.70 USD/mile."
       },
       "transit_cost_per_mile_usd": {
         "default": 0.64,
@@ -264,7 +269,8 @@
         "range_high": 1200000,
         "unit": "USD/vehicle",
         "param_id": "REF_CAPEX_VEH_H2FC_BUS",
-        "source": "Argonne ANL AFLEET 2023 / NREL ATB 2024"
+        "source": "Engineering estimate pending citation",
+        "note": "Midpoint of a planning range. AFLEET Online (2024 edition, read December 2026) lists no price."
       },
       "vehicle_transit_usd": {
         "default": 1153328,
@@ -281,7 +287,8 @@
         "range_high": 0.2,
         "unit": "USD/mile",
         "param_id": "REF_MAINT_CPM_H2FC",
-        "source": "Argonne ANL AFLEET 2023"
+        "source": "Engineering estimate pending citation",
+        "note": "Midpoint of a planning range. AFLEET Online (2024 edition, read December 2026) lists 0.70 USD/mile."
       },
       "transit_cost_per_mile_usd": {
         "default": 0.72,
@@ -518,7 +525,8 @@
         "range_high": 180000,
         "unit": "USD/vehicle",
         "param_id": "REF_CAPEX_VEH_CNG_BUS",
-        "source": "Argonne ANL AFLEET 2023"
+        "source": "Engineering estimate pending citation",
+        "note": "Midpoint of a planning range. AFLEET Online (2024 edition, read December 2026) lists 155,000 USD."
       },
       "vehicle_transit_usd": {
         "default": 575000,
@@ -535,7 +543,8 @@
         "range_high": 0.23,
         "unit": "USD/mile",
         "param_id": "REF_MAINT_CPM_CNG",
-        "source": "Argonne ANL AFLEET 2023"
+        "source": "Engineering estimate pending citation",
+        "note": "Midpoint of a planning range. AFLEET Online (2024 edition, read December 2026) lists 1.17 USD/mile."
       },
       "transit_cost_per_mile_usd": {
         "default": 0.88,
@@ -552,7 +561,8 @@
         "range_high": 6.0,
         "unit": "miles per DGE (MPGde)",
         "param_id": "REF_FE_CNG_BUS_DGE",
-        "source": "Argonne ANL AFLEET 2023"
+        "source": "Engineering estimate pending citation",
+        "note": "Midpoint of a planning range. AFLEET Online (2024 edition, read December 2026) lists 5.9 miles per DGE."
       },
       "transit_miles_per_dge": {
         "default": 3.835,
@@ -614,8 +624,8 @@
         "range_high": 160000,
         "unit": "USD/vehicle",
         "param_id": "REF_CAPEX_VEH_B20_BUS",
-        "source": "Argonne ANL AFLEET 2023",
-        "note": "Same drivetrain as diesel, no CapEx premium"
+        "source": "Engineering estimate pending citation",
+        "note": "Same drivetrain as diesel, no CapEx premium. Midpoint of a planning range. AFLEET Online (2024 edition, read December 2026) lists 125,000 USD."
       },
       "vehicle_transit_usd": {
         "default": 480000,
@@ -632,8 +642,8 @@
         "range_high": 0.25,
         "unit": "USD/mile",
         "param_id": "REF_MAINT_CPM_B20",
-        "source": "Argonne ANL AFLEET 2023",
-        "note": "Same as diesel baseline"
+        "source": "Engineering estimate pending citation",
+        "note": "Same as diesel baseline. Midpoint of a planning range. AFLEET Online (2024 edition, read December 2026) lists 1.17 USD/mile."
       },
       "transit_cost_per_mile_usd": {
         "default": 0.88,
@@ -650,15 +660,15 @@
         "range_high": 6.9,
         "unit": "MPG",
         "param_id": "REF_FE_B20_BUS_MPG",
-        "source": "Argonne ANL AFLEET 2023",
-        "note": "~2% fuel-economy penalty vs. diesel"
+        "source": "Engineering estimate pending citation",
+        "note": "~2% fuel-economy penalty vs. diesel. Midpoint of a planning range. AFLEET Online (2024 edition, read December 2026) lists 7.0 MPG."
       },
       "transit_mpg": {
         "default": 4.351,
         "unit": "MPG",
         "param_id": "REF_FE_B20_TRANSIT_MPG",
-        "source": "Derived: NREL 2020 diesel transit 4.425 MPG x AFLEET 2023 B20/diesel ratio (5.9/6.0)",
-        "note": "Derived value, not a separately published figure"
+        "source": "Engineering estimate pending citation",
+        "note": "NREL 2020 diesel transit 4.425 MPG x this file's school-bus B20/diesel ratio (5.9/6.0)"
       }
     },
     "emissions": {

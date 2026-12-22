@@ -57,7 +57,8 @@ _FUEL_DISPLAY_NAMES = {
 _PATHWAY_ORDER = ["diesel", "bev", "hydrogen", "cng", "biodiesel"]
 
 _METHODOLOGY_FOOTNOTE = (
-    "Methodology: Argonne AFLEET 2023 school-bus baselines; NREL transit-bus evaluations (2020) and the "
+    "Methodology: school-bus price, maintenance and fuel-economy figures are engineering estimates pending "
+    "citation; Argonne AFLEET 2023 charger costs; NREL transit-bus evaluations (2020) and the "
     "NLR Fuel Cell Electric Bus Status Report 2025; NREL H2A and DOE Hydrogen Program Records 19009, 21002 "
     "and 24005 for hydrogen stations; ANL 2022 hydrogen life-cycle analysis; EPA eGRID 2023 Rev 2 grid "
     "emission factors (US); Environment and Climate Change Canada Emission Factors and Reference Values v4.0 "

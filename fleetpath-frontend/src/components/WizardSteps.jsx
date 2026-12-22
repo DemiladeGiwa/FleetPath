@@ -174,14 +174,14 @@ export default function WizardSteps({
             style={inputStyle}
           >
             <option value="">Select a region...</option>
-            <optgroup label="United States (EPA eGRID / AFLEET Baselines)">
+            <optgroup label="United States">
               {US_STATES.map((code) => (
                 <option key={code} value={code}>
                   {REGION_NAMES[code]}
                 </option>
               ))}
             </optgroup>
-            <optgroup label="Canada (ECCC NIR / Clean Hydrogen ITC)">
+            <optgroup label="Canada">
               {CA_PROVINCES.map((code) => (
                 <option key={code} value={code}>
                   {REGION_NAMES[code]}

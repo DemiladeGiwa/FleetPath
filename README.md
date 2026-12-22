@@ -26,7 +26,7 @@ A region only appears once it has a cited grid factor and fuel/electricity price
 - **Hydrogen:** two supply options are modeled, delivered liquid hydrogen and on-site electrolysis, and the cheaper one is reported. Canada's Clean Hydrogen ITC applies only to a private contractor's on-site electrolysis equipment, at the rate tier implied by its modeled carbon intensity.
 - **Incentives:** Quebec's PETS rebate for electric school buses, the Clean Hydrogen ITC as above, and any grant the fleet enters. All of them reduce upfront capital.
 
-Every parameter lives in `data/` with its source. Values without a published source carry the label "engineering estimate pending citation", and a test enforces this. The full method, sources and known limitations are in the FleetPath Methodology & Data Sources document.
+Every parameter lives in `data/` with its source. Values without a published source carry the label "engineering estimate pending citation", and a test enforces this. That currently includes school-bus prices, maintenance and fuel economy. The full method, sources and known limitations are in the FleetPath Methodology & Data Sources document.
 
 ## Run it locally
 
