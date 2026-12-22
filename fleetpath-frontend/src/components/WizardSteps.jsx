@@ -3,6 +3,8 @@ import {
   COLORS,
   US_STATES,
   CA_PROVINCES,
+  REGION_NAMES,
+  regionUnits,
   VEHICLE_TYPES,
   OWNER_TYPES,
   cardStyle,
@@ -141,13 +143,15 @@ export default function WizardSteps({
   loading,
   error,
 }) {
+  const units = regionUnits(form.state_prov);
+
   const vehicleCountError = getVehicleCountError(form.vehicle_count);
   const mileageError = getMileageError(form.annual_mileage_per_vehicle);
   const isStep2Valid = !vehicleCountError && !mileageError && Boolean(form.owner_type);
 
   const lifecycleYearsError = getLifecycleYearsError(form.lifecycle_years);
   const electricityRateError = getNonNegativeError(form.electricity_rate_kwh, "Electricity rate");
-  const dieselPriceError = getNonNegativeError(form.diesel_price_gal, "Diesel price");
+  const dieselPriceError = getNonNegativeError(form.diesel_price, "Diesel price");
   const incentiveCreditsError = getNonNegativeError(form.incentive_credits_usd, "Incentive amount");
   const isStep3Valid =
     !lifecycleYearsError &&
@@ -162,8 +166,9 @@ export default function WizardSteps({
           title="Step 1: Fleet Location & Jurisdiction"
           subtitle="Select your operating jurisdiction to automatically calibrate regional electric grid intensities, fuel prices, and statutory incentives."
         >
-          <label style={labelStyle}>State or Province Code</label>
+          <label style={labelStyle} htmlFor="fp-region">State or province</label>
           <select
+            id="fp-region"
             value={form.state_prov}
             onChange={(e) => updateField("state_prov", e.target.value)}
             style={inputStyle}
@@ -172,14 +177,14 @@ export default function WizardSteps({
             <optgroup label="United States (EPA eGRID / AFLEET Baselines)">
               {US_STATES.map((code) => (
                 <option key={code} value={code}>
-                  {code}
+                  {REGION_NAMES[code]}
                 </option>
               ))}
             </optgroup>
             <optgroup label="Canada (ECCC NIR / Clean Hydrogen ITC)">
               {CA_PROVINCES.map((code) => (
                 <option key={code} value={code}>
-                  {code}
+                  {REGION_NAMES[code]}
                 </option>
               ))}
             </optgroup>
@@ -194,8 +199,9 @@ export default function WizardSteps({
           title="Step 2: Fleet Operating Profile"
           subtitle="Define your target asset class, total fleet size, and annual duty cycle."
         >
-          <label style={labelStyle}>Vehicle Classification</label>
+          <label style={labelStyle} htmlFor="fp-vehicle-type">Vehicle Classification</label>
           <select
+            id="fp-vehicle-type"
             value={form.vehicle_type}
             onChange={(e) => updateField("vehicle_type", e.target.value)}
             style={inputStyle}
@@ -226,8 +232,9 @@ export default function WizardSteps({
             can claim Canada's Clean Hydrogen ITC.
           </p>
 
-          <label style={labelStyle}>Total Fleet Size (vehicle count)</label>
+          <label style={labelStyle} htmlFor="fp-vehicle-count">Total Fleet Size (vehicle count)</label>
           <input
+            id="fp-vehicle-count"
             type="number"
             min="1"
             value={form.vehicle_count}
@@ -237,8 +244,9 @@ export default function WizardSteps({
           />
           <FieldError message={vehicleCountError} />
 
-          <label style={labelStyle}>Annual Mileage per Vehicle (miles/yr)</label>
+          <label style={labelStyle} htmlFor="fp-mileage">Annual Mileage per Vehicle (miles/yr)</label>
           <input
+            id="fp-mileage"
             type="number"
             min="0"
             value={form.annual_mileage_per_vehicle}
@@ -257,8 +265,9 @@ export default function WizardSteps({
           title="Step 3: Financial Parameters & Custom Overrides"
           subtitle="Set your asset amortization holding horizon and optionally provide local utility rates or secured grant credits."
         >
-          <label style={labelStyle}>Asset Holding Horizon / Lifespan (years)</label>
+          <label style={labelStyle} htmlFor="fp-lifecycle">Asset Holding Horizon / Lifespan (years)</label>
           <input
+            id="fp-lifecycle"
             type="number"
             min="1"
             max="30"
@@ -297,8 +306,9 @@ export default function WizardSteps({
               Advanced Cost Overrides & Grant Credits (Optional)
             </summary>
             <div style={{ marginTop: 14 }}>
-              <label style={labelStyle}>Local Electricity Commercial Rate ($/kWh)</label>
+              <label style={labelStyle} htmlFor="fp-electricity">Local Electricity Commercial Rate ({units.currency} per kWh)</label>
               <input
+                id="fp-electricity"
                 type="text"
                 inputMode="decimal"
                 value={form.electricity_rate_kwh}
@@ -308,19 +318,21 @@ export default function WizardSteps({
               />
               <FieldError message={electricityRateError} />
 
-              <label style={labelStyle}>Local Bulk Diesel Fuel Price ($/gal)</label>
+              <label style={labelStyle} htmlFor="fp-diesel">Local Bulk Diesel Fuel Price ({units.dieselUnit})</label>
               <input
+                id="fp-diesel"
                 type="text"
                 inputMode="decimal"
-                value={form.diesel_price_gal}
-                onChange={(e) => updateField("diesel_price_gal", e.target.value)}
+                value={form.diesel_price}
+                onChange={(e) => updateField("diesel_price", e.target.value)}
                 style={inputStyle}
                 placeholder="Leave blank to use verified regional baseline"
               />
               <FieldError message={dieselPriceError} />
 
-              <label style={labelStyle}>Secured Clean Fuel Grant / Incentive Credit ($)</label>
+              <label style={labelStyle} htmlFor="fp-grant">Secured Clean Fuel Grant / Incentive Credit ({units.currency}, whole fleet)</label>
               <input
+                id="fp-grant"
                 type="text"
                 inputMode="decimal"
                 value={form.incentive_credits_usd}
@@ -331,7 +343,7 @@ export default function WizardSteps({
               <FieldError message={incentiveCreditsError} />
 
               <div style={{ marginTop: 20, paddingTop: 16, borderTop: `1px solid ${COLORS.grayBorder}` }}>
-                <label style={labelStyle}>Verdict Priority: Cost vs. Carbon</label>
+                <label style={labelStyle} htmlFor="fp-weight">Verdict Priority: Cost vs. Carbon</label>
                 <p style={{ fontSize: 12, color: COLORS.slateMuted, margin: "0 0 10px 0" }}>
                   Controls how the recommended pathway is chosen. Defaults to Balanced.
                 </p>
@@ -366,6 +378,7 @@ export default function WizardSteps({
                   })}
                 </div>
                 <input
+                  id="fp-weight"
                   type="range"
                   min="0"
                   max="1"

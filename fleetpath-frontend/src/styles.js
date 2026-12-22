@@ -30,11 +30,33 @@ export const PATHWAY_LABELS = {
   biodiesel: "Biodiesel (B20)",
 };
 
-// DISCLOSED CHANGE: trimmed to states with real crosswalk/grid-factor data.
-// NY/MI/OH/PA/IL/CO previously listed but caused UnknownRegionError on submit.
-// Re-add only after real eGRID sourcing + crosswalk/grid_factors entries exist.
+// Regions with an entry in data/state_crosswalk.json, data/grid_factors.json
+// and a regional price table.
 export const US_STATES = ["IN", "CA", "TX", "WA"];
 export const CA_PROVINCES = ["ON", "QC", "BC", "AB", "NB"];
+
+export const REGION_NAMES = {
+  IN: "Indiana",
+  CA: "California",
+  TX: "Texas",
+  WA: "Washington",
+  ON: "Ontario",
+  QC: "Quebec",
+  BC: "British Columbia",
+  AB: "Alberta",
+  NB: "New Brunswick",
+};
+
+const LITRES_PER_US_GALLON = 3.785411784;
+
+// Canadian fleets enter diesel in CAD per litre; the API takes a price per US
+// gallon in the region's currency.
+export function regionUnits(regionCode) {
+  const isCanadian = CA_PROVINCES.includes(regionCode);
+  return isCanadian
+    ? { currency: "CAD", dieselUnit: "CAD per litre", dieselToPerGallon: LITRES_PER_US_GALLON }
+    : { currency: "USD", dieselUnit: "USD per gallon", dieselToPerGallon: 1 };
+}
 
 // Only classes with sourced baselines. Utility trucks (Class 4-6) return
 // once they have sourced data; the API rejects them until then.

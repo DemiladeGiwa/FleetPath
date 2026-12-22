@@ -1,5 +1,5 @@
 import React, { useState, useRef } from "react";
-import { COLORS } from "./styles";
+import { COLORS, regionUnits } from "./styles";
 import WizardSteps from "./components/WizardSteps";
 import ResultsView from "./components/ResultsView";
 import logoUrl from "./assets/fleetpath-logo.png";
@@ -168,7 +168,7 @@ export default function FleetPathWizard() {
     annual_mileage_per_vehicle: 12000,
     lifecycle_years: 12,
     electricity_rate_kwh: "",
-    diesel_price_gal: "",
+    diesel_price: "",
     incentive_credits_usd: "",
     cold_climate_flag: null,
     cost_carbon_weight: null,
@@ -210,9 +210,11 @@ export default function FleetPathWizard() {
       annual_mileage_per_vehicle: Number(form.annual_mileage_per_vehicle),
       lifecycle_years: Number(form.lifecycle_years),
     };
+    const dieselPrice = toNullableFloat(form.diesel_price);
     const overrides = {
       electricity_rate_kwh: toNullableFloat(form.electricity_rate_kwh),
-      diesel_price_gal: toNullableFloat(form.diesel_price_gal),
+      diesel_price_gal:
+        dieselPrice === null ? null : dieselPrice * regionUnits(form.state_prov).dieselToPerGallon,
       incentive_credits_usd: toNullableFloat(form.incentive_credits_usd),
       cost_carbon_weight: form.cost_carbon_weight,
     };
@@ -327,7 +329,7 @@ export default function FleetPathWizard() {
       annual_mileage_per_vehicle: 12000,
       lifecycle_years: 12,
       electricity_rate_kwh: "",
-      diesel_price_gal: "",
+      diesel_price: "",
       incentive_credits_usd: "",
       cold_climate_flag: null,
       cost_carbon_weight: null,
