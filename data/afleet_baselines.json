@@ -259,15 +259,15 @@
     },
     "incentives": {
       "qc_pets_purchase_rebate_cad_per_bus": {
-        "value": 125000,
+        "value": 240000,
         "unit": "CAD/vehicle",
         "param_id": "REF_INCENTIVE_QC_PETS_BEV_BUS",
         "region_scope": "QC",
-        "source_agency": "Gouvernement du Quebec, Programme d'electrification du transport scolaire (PETS), Volet 1",
-        "source": "Decret 728-2024 ($3,750,000 CAD / 30 buses = Autobus Campeau inc.) and Decret 736-2024 ($875,000 CAD / 7 buses = Autobus R.O.B.O inc.), Gazette officielle du Quebec, 1 mai 2024 -- both independently resolve to the same $125,000 CAD/bus figure.",
+        "source_agency": "Gouvernement du Quebec, Programme d'electrification du transport scolaire (PETS) 2025-2028, Volet 1",
+        "source": "PETS 2025-2028 program terms and quebec.ca program page (read 2026-12-22): flat amount per new electric school bus, types A, C and D",
         "program_end_date": "2028-03-31",
         "wired_into_calculator": true,
-        "note": "Value is a derived estimate from two real, independently-published decree amounts that both compute to the same per-bus figure -- not an official published flat-rate schedule. PETS may specify amounts by bus type (A/C/D) that this flat estimate does not capture; treat as representative, not exact. Applies only to Quebec (province == 'QC'). No equivalent provincial or federal automatic BEV purchase incentive was found for any other Canadian region after a real search pass -- see canadian_regional_pricing_gaps for what was checked (iMHZEV explicitly excludes school buses/transit; ZETF is competitive/capped, not automatic, and reportedly exhausted since 2025 per industry reporting; no NB-specific program found, corroborated by two independent research passes this session)."
+        "note": "Quebec school buses only. The bus must be assembled in Canada, and combined public aid cannot exceed 75% of eligible costs. The charger rebates in Volet 2 are not modeled."
       }
     }
   },

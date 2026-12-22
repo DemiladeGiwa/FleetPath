@@ -67,7 +67,7 @@ def test_school_bus_bev_uses_school_bus_energy_figure():
 def test_quebec_pets_applies_to_school_buses_only():
     school = calculate_pathway_tco("bev", _payload("QC", "school_bus_typeC"))
     transit = calculate_pathway_tco("bev", _payload("QC", "transit_short_haul"))
-    assert school.incentives_applied == pytest.approx(125000 * 10)
+    assert school.incentives_applied == pytest.approx(240000 * 10)
     assert transit.incentives_applied == 0.0
     assert not any("PETS" in n for n in transit.pathway_notes)
 

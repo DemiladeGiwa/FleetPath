@@ -791,7 +791,7 @@
       "grid_factor_lb_per_mwh": 5.7,
       "verdict": {
         "winner_pathway": "bev",
-        "payback_years": null,
+        "payback_years": 10.3,
         "emissions_reduction_pct": 99.7
       },
       "pathways": {
@@ -808,12 +808,12 @@
         },
         "bev": {
           "currency": "CAD",
-          "tco_total": 446639.38,
-          "capex_vehicle_amortized": 384052.08,
+          "tco_total": 350806.05,
+          "capex_vehicle_amortized": 288218.75,
           "capex_infra_amortized": 16624.71,
           "opex_fuel": 14271.84,
           "opex_maintenance": 31690.75,
-          "incentives_applied": 1250000.0,
+          "incentives_applied": 2400000.0,
           "lifecycle_co2e_tons": 0.633,
           "hydrogen_supply": null
         },

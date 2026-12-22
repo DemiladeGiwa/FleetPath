@@ -149,7 +149,6 @@ def test_advanced_dashboard_cumulative_cost_axis_and_year_zero():
 
 
 def test_payback_vector_qc_scenario_and_invariant():
-    # DISCLOSED CHANGE: regression test for 2a payback chart fix and payback invariant
     payload = FleetInputPayload(
         region=RegionConfig(state_prov="QC"),
         fleet=FleetConfig(
@@ -166,12 +165,10 @@ def test_payback_vector_qc_scenario_and_invariant():
     h2_costs = vectors["hydrogen"].cumulative_cost_by_year
     diesel_costs = vectors["diesel"].cumulative_cost_by_year
 
-    # Regression values. Updated for v1.0: school-bus charger model (Level 2 per
-    # bus + DCFC per 5), school-bus BEV energy 1.7 kWh/mi, Quebec cold_climate
-    # true, and hydrogen modeled as the cheaper of delivered liquid / on-site
-    # electrolysis with no ITC for a public owner.
-    assert bev_costs[0] == pytest.approx(4941119, abs=100)
-    assert bev_costs[12] == pytest.approx(5492670, abs=100)
+    # Year 0: 10 buses at 425,000 USD less the 240,000 CAD PETS rebate each,
+    # plus 241,200 USD of chargers, converted at the stored FX rate.
+    assert bev_costs[0] == pytest.approx(3791119, abs=100)
+    assert bev_costs[12] == pytest.approx(4342670, abs=100)
 
     assert h2_costs[12] == pytest.approx(16715858, abs=100)
 
@@ -179,16 +176,25 @@ def test_payback_vector_qc_scenario_and_invariant():
     assert diesel_costs[0] == pytest.approx(1929900.0, abs=0.01)
     assert diesel_costs[12] == pytest.approx(4645062.0, abs=0.01)
 
-    # Invariant: when verdict.payback_years is None and no user grant,
-    # winner's final cumulative cost must be >= diesel's final cumulative cost
-    assert result.verdict.payback_years is None
-    winner = result.verdict.winner_pathway
-    assert vectors[winner].cumulative_cost_by_year[-1] >= diesel_costs[-1]
+    # The chart and the payback figure must agree: the winner's line crosses
+    # below diesel's in the first full year after the payback point.
+    assert result.verdict.winner_pathway == "bev"
+    assert result.verdict.payback_years == 10.3
+    assert bev_costs[10] > diesel_costs[10]
+    assert bev_costs[11] < diesel_costs[11]
+
+
+@pytest.mark.parametrize("region", ["NB", "ON", "BC", "AB", "CA", "IN", "TX", "WA"])
+def test_no_payback_means_winner_never_undercuts_diesel(region):
+    result = run_calculation_pipeline(FleetInputPayload(region=RegionConfig(state_prov=region)))
+    if result.verdict.payback_years is None:
+        costs = {v.fuel_type: v.cumulative_cost_by_year for v in result.advanced.payback_vector}
+        assert costs[result.verdict.winner_pathway][-1] >= costs["diesel"][-1]
 
 
 def test_qc_bev_scenario_with_200k_grant():
-    # DISCLOSED CHANGE: test 2d - user grant reduces annualized tco by grant / lifecycle_years,
-    # year 0 upfront capital reduces by grant, diesel unaffected, winner & payback_years unchanged.
+    # A user grant lowers annualized cost by grant / lifecycle_years and year 0
+    # capital by the full grant. Diesel is unaffected.
     baseline_payload = FleetInputPayload(
         region=RegionConfig(state_prov="QC"),
         fleet=FleetConfig(
@@ -228,9 +234,9 @@ def test_qc_bev_scenario_with_200k_grant():
     upfront_cap = _upfront_capital(grant_bev, 12)
     assert bev_grant_vector.cumulative_cost_by_year[0] == pytest.approx(upfront_cap - 200000.0, abs=0.01)
 
-    # Winner unchanged and payback_years still None
+    # Winner unchanged; the grant shortens the payback
     assert grant_res.verdict.winner_pathway == base_res.verdict.winner_pathway
-    assert grant_res.verdict.payback_years is None
+    assert grant_res.verdict.payback_years == 9.2
 
 
 def test_cold_climate_flag_only_on_pathways_with_a_modeled_adjustment():

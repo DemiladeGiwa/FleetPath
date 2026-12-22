@@ -351,13 +351,8 @@ def _calc_bev_pathway(inputs: FleetInputPayload) -> Dict[str, Any]:
 
     notes = [f"Charging: {infra['description']}."]
 
-    # DISCLOSED CHANGE (BEV incentive gap, PRD §6 priority 2): Quebec's PETS
-    # program (Programme d'electrification du transport scolaire) is a real,
-    # cited purchase rebate -- applied to vehicle capex before amortization.
-    # Gated strictly to province == "QC", not a general CA check -- no
-    # equivalent was found for any other province after a real search pass
-    # (see canadian_regional_pricing_gaps.bev_incentive_outside_quebec).
-    # PETS covers electric school buses only, so transit buses never receive it.
+    # PETS is a Quebec purchase rebate for electric school buses only. It is
+    # applied to vehicle capital before amortization.
     qc_pets_incentive_cad = 0.0
     if province == "QC" and vt == "school_bus_typeC":
         pets_entry = bev["incentives"]["qc_pets_purchase_rebate_cad_per_bus"]
@@ -366,7 +361,8 @@ def _calc_bev_pathway(inputs: FleetInputPayload) -> Dict[str, Any]:
         capex_vehicle_total = capex_vehicle_total - qc_pets_incentive_cad
         notes.append(
             f"Quebec PETS rebate applied: {_money(qc_pets_incentive_cad, 'CAD')} "
-            f"({_money(per_bus_rebate, 'CAD')} per school bus), netted from upfront vehicle capital."
+            f"({_money(per_bus_rebate, 'CAD')} per school bus), netted from upfront vehicle capital. "
+            "Buses must be assembled in Canada."
         )
 
     total_miles = fleet.vehicle_count * fleet.annual_mileage_per_vehicle
