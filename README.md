@@ -60,6 +60,8 @@ python -m pytest -q
 
 ## Data upkeep
 
+`tests/test_engine_snapshot.py` pins full results for every region and vehicle class. After a deliberate data or method change, run `python scripts/snapshot_engine_results.py` and review the fixture diff.
+
 `scripts/refresh_fx_snapshot.py` refreshes the Bank of Canada USD/CAD rate in `data/fx_rates.json`. A scheduled GitHub Action runs it on weekdays and opens a pull request when the rate changes.
 
 ## License

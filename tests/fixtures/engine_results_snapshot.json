@@ -1,0 +1,1181 @@
+{
+  "fleet_profile": {
+    "vehicle_type": "school_bus_typeC",
+    "owner_type": "school_district",
+    "vehicle_count": 10,
+    "annual_mileage_per_vehicle": 12000.0,
+    "lifecycle_years": 12
+  },
+  "scenarios": {
+    "AB/school_bus_typeC": {
+      "grid_factor_lb_per_mwh": 1116.6,
+      "verdict": {
+        "winner_pathway": "cng",
+        "payback_years": null,
+        "emissions_reduction_pct": 33.3
+      },
+      "pathways": {
+        "diesel": {
+          "currency": "CAD",
+          "tco_total": 355366.5,
+          "capex_vehicle_amortized": 160825.0,
+          "capex_infra_amortized": 0.0,
+          "opex_fuel": 157322.0,
+          "opex_maintenance": 37219.5,
+          "incentives_applied": 0.0,
+          "lifecycle_co2e_tons": 203.21,
+          "hydrogen_supply": null
+        },
+        "bev": {
+          "currency": "CAD",
+          "tco_total": 556167.17,
+          "capex_vehicle_amortized": 488218.75,
+          "capex_infra_amortized": 16624.71,
+          "opex_fuel": 19632.96,
+          "opex_maintenance": 31690.75,
+          "incentives_applied": 0.0,
+          "lifecycle_co2e_tons": 123.987,
+          "hydrogen_supply": null
+        },
+        "hydrogen": {
+          "currency": "CAD",
+          "tco_total": 1333700.57,
+          "capex_vehicle_amortized": 1120031.25,
+          "capex_infra_amortized": 110351.29,
+          "opex_fuel": 52294.41,
+          "opex_maintenance": 51023.62,
+          "incentives_applied": 0.0,
+          "lifecycle_co2e_tons": 330.251,
+          "hydrogen_supply": "onsite_electrolysis"
+        },
+        "cng": {
+          "currency": "CAD",
+          "tco_total": 359145.2,
+          "capex_vehicle_amortized": 183800.0,
+          "capex_infra_amortized": 41355.0,
+          "opex_fuel": 99252.0,
+          "opex_maintenance": 34738.2,
+          "incentives_applied": 0.0,
+          "lifecycle_co2e_tons": 135.583,
+          "hydrogen_supply": null
+        },
+        "biodiesel": {
+          "currency": "CAD",
+          "tco_total": 361754.92,
+          "capex_vehicle_amortized": 160825.0,
+          "capex_infra_amortized": 0.0,
+          "opex_fuel": 159988.47,
+          "opex_maintenance": 40941.45,
+          "incentives_applied": 0.0,
+          "lifecycle_co2e_tons": 166.061,
+          "hydrogen_supply": null
+        }
+      }
+    },
+    "AB/transit_short_haul": {
+      "grid_factor_lb_per_mwh": 1116.6,
+      "verdict": {
+        "winner_pathway": "biodiesel",
+        "payback_years": null,
+        "emissions_reduction_pct": 18.3
+      },
+      "pathways": {
+        "diesel": {
+          "currency": "CAD",
+          "tco_total": 910287.57,
+          "capex_vehicle_amortized": 551400.0,
+          "capex_infra_amortized": 0.0,
+          "opex_fuel": 213317.97,
+          "opex_maintenance": 145569.6,
+          "incentives_applied": 0.0,
+          "lifecycle_co2e_tons": 275.538,
+          "hydrogen_supply": null
+        },
+        "bev": {
+          "currency": "CAD",
+          "tco_total": 1202579.11,
+          "capex_vehicle_amortized": 1019295.06,
+          "capex_infra_amortized": 46214.21,
+          "opex_fuel": 21827.23,
+          "opex_maintenance": 115242.6,
+          "incentives_applied": 0.0,
+          "lifecycle_co2e_tons": 137.844,
+          "hydrogen_supply": null
+        },
+        "hydrogen": {
+          "currency": "CAD",
+          "tco_total": 1660085.3,
+          "capex_vehicle_amortized": 1324885.54,
+          "capex_infra_amortized": 115752.8,
+          "opex_fuel": 71352.82,
+          "opex_maintenance": 148094.14,
+          "incentives_applied": 0.0,
+          "lifecycle_co2e_tons": 450.61,
+          "hydrogen_supply": "onsite_electrolysis"
+        },
+        "cng": {
+          "currency": "CAD",
+          "tco_total": 989799.01,
+          "capex_vehicle_amortized": 660531.25,
+          "capex_infra_amortized": 41355.0,
+          "opex_fuel": 142343.16,
+          "opex_maintenance": 145569.6,
+          "incentives_applied": 0.0,
+          "lifecycle_co2e_tons": 194.448,
+          "hydrogen_supply": null
+        },
+        "biodiesel": {
+          "currency": "CAD",
+          "tco_total": 928472.55,
+          "capex_vehicle_amortized": 551400.0,
+          "capex_infra_amortized": 0.0,
+          "opex_fuel": 216945.99,
+          "opex_maintenance": 160126.56,
+          "incentives_applied": 0.0,
+          "lifecycle_co2e_tons": 225.181,
+          "hydrogen_supply": null
+        }
+      }
+    },
+    "BC/school_bus_typeC": {
+      "grid_factor_lb_per_mwh": 30.9,
+      "verdict": {
+        "winner_pathway": "bev",
+        "payback_years": null,
+        "emissions_reduction_pct": 98.6
+      },
+      "pathways": {
+        "diesel": {
+          "currency": "CAD",
+          "tco_total": 380122.5,
+          "capex_vehicle_amortized": 160825.0,
+          "capex_infra_amortized": 0.0,
+          "opex_fuel": 182078.0,
+          "opex_maintenance": 37219.5,
+          "incentives_applied": 0.0,
+          "lifecycle_co2e_tons": 203.21,
+          "hydrogen_supply": null
+        },
+        "bev": {
+          "currency": "CAD",
+          "tco_total": 553711.01,
+          "capex_vehicle_amortized": 488218.75,
+          "capex_infra_amortized": 16624.71,
+          "opex_fuel": 17176.8,
+          "opex_maintenance": 31690.75,
+          "incentives_applied": 0.0,
+          "lifecycle_co2e_tons": 2.859,
+          "hydrogen_supply": null
+        },
+        "hydrogen": {
+          "currency": "CAD",
+          "tco_total": 1331976.77,
+          "capex_vehicle_amortized": 1120031.25,
+          "capex_infra_amortized": 109645.51,
+          "opex_fuel": 52288.2,
+          "opex_maintenance": 50011.81,
+          "incentives_applied": 0.0,
+          "lifecycle_co2e_tons": 8.704,
+          "hydrogen_supply": "onsite_electrolysis"
+        },
+        "cng": {
+          "currency": "CAD",
+          "tco_total": 359145.2,
+          "capex_vehicle_amortized": 183800.0,
+          "capex_infra_amortized": 41355.0,
+          "opex_fuel": 99252.0,
+          "opex_maintenance": 34738.2,
+          "incentives_applied": 0.0,
+          "lifecycle_co2e_tons": 135.583,
+          "hydrogen_supply": null
+        },
+        "biodiesel": {
+          "currency": "CAD",
+          "tco_total": 383208.57,
+          "capex_vehicle_amortized": 160825.0,
+          "capex_infra_amortized": 0.0,
+          "opex_fuel": 185164.07,
+          "opex_maintenance": 37219.5,
+          "incentives_applied": 0.0,
+          "lifecycle_co2e_tons": 166.061,
+          "hydrogen_supply": null
+        }
+      }
+    },
+    "BC/transit_short_haul": {
+      "grid_factor_lb_per_mwh": 30.9,
+      "verdict": {
+        "winner_pathway": "bev",
+        "payback_years": null,
+        "emissions_reduction_pct": 98.8
+      },
+      "pathways": {
+        "diesel": {
+          "currency": "CAD",
+          "tco_total": 943855.02,
+          "capex_vehicle_amortized": 551400.0,
+          "capex_infra_amortized": 0.0,
+          "opex_fuel": 246885.42,
+          "opex_maintenance": 145569.6,
+          "incentives_applied": 0.0,
+          "lifecycle_co2e_tons": 275.538,
+          "hydrogen_supply": null
+        },
+        "bev": {
+          "currency": "CAD",
+          "tco_total": 1199848.44,
+          "capex_vehicle_amortized": 1019295.06,
+          "capex_infra_amortized": 46214.21,
+          "opex_fuel": 19096.56,
+          "opex_maintenance": 115242.6,
+          "incentives_applied": 0.0,
+          "lifecycle_co2e_tons": 3.179,
+          "hydrogen_supply": null
+        },
+        "hydrogen": {
+          "currency": "CAD",
+          "tco_total": 1657733.28,
+          "capex_vehicle_amortized": 1324885.54,
+          "capex_infra_amortized": 114789.81,
+          "opex_fuel": 71344.34,
+          "opex_maintenance": 146713.58,
+          "incentives_applied": 0.0,
+          "lifecycle_co2e_tons": 11.876,
+          "hydrogen_supply": "onsite_electrolysis"
+        },
+        "cng": {
+          "currency": "CAD",
+          "tco_total": 989799.01,
+          "capex_vehicle_amortized": 660531.25,
+          "capex_infra_amortized": 41355.0,
+          "opex_fuel": 142343.16,
+          "opex_maintenance": 145569.6,
+          "incentives_applied": 0.0,
+          "lifecycle_co2e_tons": 194.448,
+          "hydrogen_supply": null
+        },
+        "biodiesel": {
+          "currency": "CAD",
+          "tco_total": 948053.95,
+          "capex_vehicle_amortized": 551400.0,
+          "capex_infra_amortized": 0.0,
+          "opex_fuel": 251084.35,
+          "opex_maintenance": 145569.6,
+          "incentives_applied": 0.0,
+          "lifecycle_co2e_tons": 225.181,
+          "hydrogen_supply": null
+        }
+      }
+    },
+    "CA/school_bus_typeC": {
+      "grid_factor_lb_per_mwh": 430.0,
+      "verdict": {
+        "winner_pathway": "bev",
+        "payback_years": null,
+        "emissions_reduction_pct": 80.4
+      },
+      "pathways": {
+        "diesel": {
+          "currency": "USD",
+          "tco_total": 220666.67,
+          "capex_vehicle_amortized": 116666.67,
+          "capex_infra_amortized": 0.0,
+          "opex_fuel": 77000.0,
+          "opex_maintenance": 27000.0,
+          "incentives_applied": 0.0,
+          "lifecycle_co2e_tons": 203.21,
+          "hydrogen_supply": null
+        },
+        "bev": {
+          "currency": "USD",
+          "tco_total": 416755.97,
+          "capex_vehicle_amortized": 354166.67,
+          "capex_infra_amortized": 12060.0,
+          "opex_fuel": 27540.0,
+          "opex_maintenance": 22989.3,
+          "incentives_applied": 0.0,
+          "lifecycle_co2e_tons": 39.789,
+          "hydrogen_supply": null
+        },
+        "hydrogen": {
+          "currency": "USD",
+          "tco_total": 1012154.6,
+          "capex_vehicle_amortized": 812500.0,
+          "capex_infra_amortized": 79539.73,
+          "opex_fuel": 83835.0,
+          "opex_maintenance": 36279.88,
+          "incentives_applied": 0.0,
+          "lifecycle_co2e_tons": 121.123,
+          "hydrogen_supply": "onsite_electrolysis"
+        },
+        "cng": {
+          "currency": "USD",
+          "tco_total": 260533.33,
+          "capex_vehicle_amortized": 133333.33,
+          "capex_infra_amortized": 30000.0,
+          "opex_fuel": 72000.0,
+          "opex_maintenance": 25200.0,
+          "incentives_applied": 0.0,
+          "lifecycle_co2e_tons": 135.583,
+          "hydrogen_supply": null
+        },
+        "biodiesel": {
+          "currency": "USD",
+          "tco_total": 221971.75,
+          "capex_vehicle_amortized": 116666.67,
+          "capex_infra_amortized": 0.0,
+          "opex_fuel": 78305.08,
+          "opex_maintenance": 27000.0,
+          "incentives_applied": 0.0,
+          "lifecycle_co2e_tons": 166.061,
+          "hydrogen_supply": null
+        }
+      }
+    },
+    "CA/transit_short_haul": {
+      "grid_factor_lb_per_mwh": 430.0,
+      "verdict": {
+        "winner_pathway": "bev",
+        "payback_years": null,
+        "emissions_reduction_pct": 83.9
+      },
+      "pathways": {
+        "diesel": {
+          "currency": "USD",
+          "tco_total": 610006.78,
+          "capex_vehicle_amortized": 400000.0,
+          "capex_infra_amortized": 0.0,
+          "opex_fuel": 104406.78,
+          "opex_maintenance": 105600.0,
+          "incentives_applied": 0.0,
+          "lifecycle_co2e_tons": 275.538,
+          "hydrogen_supply": null
+        },
+        "bev": {
+          "currency": "USD",
+          "tco_total": 887166.33,
+          "capex_vehicle_amortized": 739423.33,
+          "capex_infra_amortized": 33525.0,
+          "opex_fuel": 30618.0,
+          "opex_maintenance": 83600.0,
+          "incentives_applied": 0.0,
+          "lifecycle_co2e_tons": 44.236,
+          "hydrogen_supply": null
+        },
+        "hydrogen": {
+          "currency": "USD",
+          "tco_total": 1265196.28,
+          "capex_vehicle_amortized": 961106.67,
+          "capex_infra_amortized": 83271.54,
+          "opex_fuel": 114388.2,
+          "opex_maintenance": 106429.88,
+          "incentives_applied": 0.0,
+          "lifecycle_co2e_tons": 165.265,
+          "hydrogen_supply": "onsite_electrolysis"
+        },
+        "cng": {
+          "currency": "USD",
+          "tco_total": 718026.12,
+          "capex_vehicle_amortized": 479166.67,
+          "capex_infra_amortized": 30000.0,
+          "opex_fuel": 103259.45,
+          "opex_maintenance": 105600.0,
+          "incentives_applied": 0.0,
+          "lifecycle_co2e_tons": 194.448,
+          "hydrogen_supply": null
+        },
+        "biodiesel": {
+          "currency": "USD",
+          "tco_total": 611782.49,
+          "capex_vehicle_amortized": 400000.0,
+          "capex_infra_amortized": 0.0,
+          "opex_fuel": 106182.49,
+          "opex_maintenance": 105600.0,
+          "incentives_applied": 0.0,
+          "lifecycle_co2e_tons": 225.181,
+          "hydrogen_supply": null
+        }
+      }
+    },
+    "IN/school_bus_typeC": {
+      "grid_factor_lb_per_mwh": 916.1,
+      "verdict": {
+        "winner_pathway": "cng",
+        "payback_years": null,
+        "emissions_reduction_pct": 33.3
+      },
+      "pathways": {
+        "diesel": {
+          "currency": "USD",
+          "tco_total": 220666.67,
+          "capex_vehicle_amortized": 116666.67,
+          "capex_infra_amortized": 0.0,
+          "opex_fuel": 77000.0,
+          "opex_maintenance": 27000.0,
+          "incentives_applied": 0.0,
+          "lifecycle_co2e_tons": 203.21,
+          "hydrogen_supply": null
+        },
+        "bev": {
+          "currency": "USD",
+          "tco_total": 422263.97,
+          "capex_vehicle_amortized": 354166.67,
+          "capex_infra_amortized": 12060.0,
+          "opex_fuel": 33048.0,
+          "opex_maintenance": 22989.3,
+          "incentives_applied": 0.0,
+          "lifecycle_co2e_tons": 101.723,
+          "hydrogen_supply": null
+        },
+        "hydrogen": {
+          "currency": "USD",
+          "tco_total": 1017592.33,
+          "capex_vehicle_amortized": 812500.0,
+          "capex_infra_amortized": 80051.71,
+          "opex_fuel": 88026.75,
+          "opex_maintenance": 37013.87,
+          "incentives_applied": 0.0,
+          "lifecycle_co2e_tons": 270.951,
+          "hydrogen_supply": "onsite_electrolysis"
+        },
+        "cng": {
+          "currency": "USD",
+          "tco_total": 260533.33,
+          "capex_vehicle_amortized": 133333.33,
+          "capex_infra_amortized": 30000.0,
+          "opex_fuel": 72000.0,
+          "opex_maintenance": 25200.0,
+          "incentives_applied": 0.0,
+          "lifecycle_co2e_tons": 135.583,
+          "hydrogen_supply": null
+        },
+        "biodiesel": {
+          "currency": "USD",
+          "tco_total": 224671.75,
+          "capex_vehicle_amortized": 116666.67,
+          "capex_infra_amortized": 0.0,
+          "opex_fuel": 78305.08,
+          "opex_maintenance": 29700.0,
+          "incentives_applied": 0.0,
+          "lifecycle_co2e_tons": 166.061,
+          "hydrogen_supply": null
+        }
+      }
+    },
+    "IN/transit_short_haul": {
+      "grid_factor_lb_per_mwh": 916.1,
+      "verdict": {
+        "winner_pathway": "biodiesel",
+        "payback_years": null,
+        "emissions_reduction_pct": 18.3
+      },
+      "pathways": {
+        "diesel": {
+          "currency": "USD",
+          "tco_total": 610006.78,
+          "capex_vehicle_amortized": 400000.0,
+          "capex_infra_amortized": 0.0,
+          "opex_fuel": 104406.78,
+          "opex_maintenance": 105600.0,
+          "incentives_applied": 0.0,
+          "lifecycle_co2e_tons": 275.538,
+          "hydrogen_supply": null
+        },
+        "bev": {
+          "currency": "USD",
+          "tco_total": 893289.93,
+          "capex_vehicle_amortized": 739423.33,
+          "capex_infra_amortized": 33525.0,
+          "opex_fuel": 36741.6,
+          "opex_maintenance": 83600.0,
+          "incentives_applied": 0.0,
+          "lifecycle_co2e_tons": 113.092,
+          "hydrogen_supply": null
+        },
+        "hydrogen": {
+          "currency": "USD",
+          "tco_total": 1272615.76,
+          "capex_vehicle_amortized": 961106.67,
+          "capex_infra_amortized": 83970.11,
+          "opex_fuel": 120107.61,
+          "opex_maintenance": 107431.37,
+          "incentives_applied": 0.0,
+          "lifecycle_co2e_tons": 369.697,
+          "hydrogen_supply": "onsite_electrolysis"
+        },
+        "cng": {
+          "currency": "USD",
+          "tco_total": 718026.12,
+          "capex_vehicle_amortized": 479166.67,
+          "capex_infra_amortized": 30000.0,
+          "opex_fuel": 103259.45,
+          "opex_maintenance": 105600.0,
+          "incentives_applied": 0.0,
+          "lifecycle_co2e_tons": 194.448,
+          "hydrogen_supply": null
+        },
+        "biodiesel": {
+          "currency": "USD",
+          "tco_total": 622342.49,
+          "capex_vehicle_amortized": 400000.0,
+          "capex_infra_amortized": 0.0,
+          "opex_fuel": 106182.49,
+          "opex_maintenance": 116160.0,
+          "incentives_applied": 0.0,
+          "lifecycle_co2e_tons": 225.181,
+          "hydrogen_supply": null
+        }
+      }
+    },
+    "NB/school_bus_typeC": {
+      "grid_factor_lb_per_mwh": 613.4,
+      "verdict": {
+        "winner_pathway": "bev",
+        "payback_years": null,
+        "emissions_reduction_pct": 66.5
+      },
+      "pathways": {
+        "diesel": {
+          "currency": "CAD",
+          "tco_total": 376262.5,
+          "capex_vehicle_amortized": 160825.0,
+          "capex_infra_amortized": 0.0,
+          "opex_fuel": 178218.0,
+          "opex_maintenance": 37219.5,
+          "incentives_applied": 0.0,
+          "lifecycle_co2e_tons": 203.21,
+          "hydrogen_supply": null
+        },
+        "bev": {
+          "currency": "CAD",
+          "tco_total": 563780.45,
+          "capex_vehicle_amortized": 488218.75,
+          "capex_infra_amortized": 16624.71,
+          "opex_fuel": 27246.24,
+          "opex_maintenance": 31690.75,
+          "incentives_applied": 0.0,
+          "lifecycle_co2e_tons": 68.112,
+          "hydrogen_supply": null
+        },
+        "hydrogen": {
+          "currency": "CAD",
+          "tco_total": 1353979.32,
+          "capex_vehicle_amortized": 1120031.25,
+          "capex_infra_amortized": 110351.29,
+          "opex_fuel": 72573.17,
+          "opex_maintenance": 51023.62,
+          "incentives_applied": 0.0,
+          "lifecycle_co2e_tons": 181.422,
+          "hydrogen_supply": "onsite_electrolysis"
+        },
+        "cng": {
+          "currency": "CAD",
+          "tco_total": 359145.2,
+          "capex_vehicle_amortized": 183800.0,
+          "capex_infra_amortized": 41355.0,
+          "opex_fuel": 99252.0,
+          "opex_maintenance": 34738.2,
+          "incentives_applied": 0.0,
+          "lifecycle_co2e_tons": 135.583,
+          "hydrogen_supply": null
+        },
+        "biodiesel": {
+          "currency": "CAD",
+          "tco_total": 383005.09,
+          "capex_vehicle_amortized": 160825.0,
+          "capex_infra_amortized": 0.0,
+          "opex_fuel": 181238.64,
+          "opex_maintenance": 40941.45,
+          "incentives_applied": 0.0,
+          "lifecycle_co2e_tons": 166.061,
+          "hydrogen_supply": null
+        }
+      }
+    },
+    "NB/transit_short_haul": {
+      "grid_factor_lb_per_mwh": 613.4,
+      "verdict": {
+        "winner_pathway": "bev",
+        "payback_years": null,
+        "emissions_reduction_pct": 72.5
+      },
+      "pathways": {
+        "diesel": {
+          "currency": "CAD",
+          "tco_total": 938621.13,
+          "capex_vehicle_amortized": 551400.0,
+          "capex_infra_amortized": 0.0,
+          "opex_fuel": 241651.53,
+          "opex_maintenance": 145569.6,
+          "incentives_applied": 0.0,
+          "lifecycle_co2e_tons": 275.538,
+          "hydrogen_supply": null
+        },
+        "bev": {
+          "currency": "CAD",
+          "tco_total": 1211043.29,
+          "capex_vehicle_amortized": 1019295.06,
+          "capex_infra_amortized": 46214.21,
+          "opex_fuel": 30291.41,
+          "opex_maintenance": 115242.6,
+          "incentives_applied": 0.0,
+          "lifecycle_co2e_tons": 75.724,
+          "hydrogen_supply": null
+        },
+        "hydrogen": {
+          "currency": "CAD",
+          "tco_total": 1687754.54,
+          "capex_vehicle_amortized": 1324885.54,
+          "capex_infra_amortized": 115752.8,
+          "opex_fuel": 99022.05,
+          "opex_maintenance": 148094.14,
+          "incentives_applied": 0.0,
+          "lifecycle_co2e_tons": 247.541,
+          "hydrogen_supply": "onsite_electrolysis"
+        },
+        "cng": {
+          "currency": "CAD",
+          "tco_total": 989799.01,
+          "capex_vehicle_amortized": 660531.25,
+          "capex_infra_amortized": 41355.0,
+          "opex_fuel": 142343.16,
+          "opex_maintenance": 145569.6,
+          "incentives_applied": 0.0,
+          "lifecycle_co2e_tons": 194.448,
+          "hydrogen_supply": null
+        },
+        "biodiesel": {
+          "currency": "CAD",
+          "tco_total": 957287.99,
+          "capex_vehicle_amortized": 551400.0,
+          "capex_infra_amortized": 0.0,
+          "opex_fuel": 245761.43,
+          "opex_maintenance": 160126.56,
+          "incentives_applied": 0.0,
+          "lifecycle_co2e_tons": 225.181,
+          "hydrogen_supply": null
+        }
+      }
+    },
+    "ON/school_bus_typeC": {
+      "grid_factor_lb_per_mwh": 87.0,
+      "verdict": {
+        "winner_pathway": "bev",
+        "payback_years": null,
+        "emissions_reduction_pct": 95.2
+      },
+      "pathways": {
+        "diesel": {
+          "currency": "CAD",
+          "tco_total": 365964.5,
+          "capex_vehicle_amortized": 160825.0,
+          "capex_infra_amortized": 0.0,
+          "opex_fuel": 167920.0,
+          "opex_maintenance": 37219.5,
+          "incentives_applied": 0.0,
+          "lifecycle_co2e_tons": 203.21,
+          "hydrogen_supply": null
+        },
+        "bev": {
+          "currency": "CAD",
+          "tco_total": 567868.61,
+          "capex_vehicle_amortized": 488218.75,
+          "capex_infra_amortized": 16624.71,
+          "opex_fuel": 31334.4,
+          "opex_maintenance": 31690.75,
+          "incentives_applied": 0.0,
+          "lifecycle_co2e_tons": 9.66,
+          "hydrogen_supply": null
+        },
+        "hydrogen": {
+          "currency": "CAD",
+          "tco_total": 1364868.56,
+          "capex_vehicle_amortized": 1120031.25,
+          "capex_infra_amortized": 110351.29,
+          "opex_fuel": 83462.4,
+          "opex_maintenance": 51023.62,
+          "incentives_applied": 0.0,
+          "lifecycle_co2e_tons": 25.732,
+          "hydrogen_supply": "onsite_electrolysis"
+        },
+        "cng": {
+          "currency": "CAD",
+          "tco_total": 359145.2,
+          "capex_vehicle_amortized": 183800.0,
+          "capex_infra_amortized": 41355.0,
+          "opex_fuel": 99252.0,
+          "opex_maintenance": 34738.2,
+          "incentives_applied": 0.0,
+          "lifecycle_co2e_tons": 135.583,
+          "hydrogen_supply": null
+        },
+        "biodiesel": {
+          "currency": "CAD",
+          "tco_total": 372532.55,
+          "capex_vehicle_amortized": 160825.0,
+          "capex_infra_amortized": 0.0,
+          "opex_fuel": 170766.1,
+          "opex_maintenance": 40941.45,
+          "incentives_applied": 0.0,
+          "lifecycle_co2e_tons": 166.061,
+          "hydrogen_supply": null
+        }
+      }
+    },
+    "ON/transit_short_haul": {
+      "grid_factor_lb_per_mwh": 87.0,
+      "verdict": {
+        "winner_pathway": "bev",
+        "payback_years": null,
+        "emissions_reduction_pct": 96.1
+      },
+      "pathways": {
+        "diesel": {
+          "currency": "CAD",
+          "tco_total": 924657.74,
+          "capex_vehicle_amortized": 551400.0,
+          "capex_infra_amortized": 0.0,
+          "opex_fuel": 227688.14,
+          "opex_maintenance": 145569.6,
+          "incentives_applied": 0.0,
+          "lifecycle_co2e_tons": 275.538,
+          "hydrogen_supply": null
+        },
+        "bev": {
+          "currency": "CAD",
+          "tco_total": 1215588.36,
+          "capex_vehicle_amortized": 1019295.06,
+          "capex_infra_amortized": 46214.21,
+          "opex_fuel": 34836.48,
+          "opex_maintenance": 115242.6,
+          "incentives_applied": 0.0,
+          "lifecycle_co2e_tons": 10.74,
+          "hydrogen_supply": null
+        },
+        "hydrogen": {
+          "currency": "CAD",
+          "tco_total": 1702612.29,
+          "capex_vehicle_amortized": 1324885.54,
+          "capex_infra_amortized": 115752.8,
+          "opex_fuel": 113879.81,
+          "opex_maintenance": 148094.14,
+          "incentives_applied": 0.0,
+          "lifecycle_co2e_tons": 35.109,
+          "hydrogen_supply": "onsite_electrolysis"
+        },
+        "cng": {
+          "currency": "CAD",
+          "tco_total": 989799.01,
+          "capex_vehicle_amortized": 660531.25,
+          "capex_infra_amortized": 41355.0,
+          "opex_fuel": 142343.16,
+          "opex_maintenance": 145569.6,
+          "incentives_applied": 0.0,
+          "lifecycle_co2e_tons": 194.448,
+          "hydrogen_supply": null
+        },
+        "biodiesel": {
+          "currency": "CAD",
+          "tco_total": 943087.12,
+          "capex_vehicle_amortized": 551400.0,
+          "capex_infra_amortized": 0.0,
+          "opex_fuel": 231560.56,
+          "opex_maintenance": 160126.56,
+          "incentives_applied": 0.0,
+          "lifecycle_co2e_tons": 225.181,
+          "hydrogen_supply": null
+        }
+      }
+    },
+    "QC/school_bus_typeC": {
+      "grid_factor_lb_per_mwh": 2.8,
+      "verdict": {
+        "winner_pathway": "bev",
+        "payback_years": null,
+        "emissions_reduction_pct": 99.8
+      },
+      "pathways": {
+        "diesel": {
+          "currency": "CAD",
+          "tco_total": 387088.5,
+          "capex_vehicle_amortized": 160825.0,
+          "capex_infra_amortized": 0.0,
+          "opex_fuel": 189044.0,
+          "opex_maintenance": 37219.5,
+          "incentives_applied": 0.0,
+          "lifecycle_co2e_tons": 203.21,
+          "hydrogen_supply": null
+        },
+        "bev": {
+          "currency": "CAD",
+          "tco_total": 446639.38,
+          "capex_vehicle_amortized": 384052.08,
+          "capex_infra_amortized": 16624.71,
+          "opex_fuel": 14271.84,
+          "opex_maintenance": 31690.75,
+          "incentives_applied": 1250000.0,
+          "lifecycle_co2e_tons": 0.311,
+          "hydrogen_supply": null
+        },
+        "hydrogen": {
+          "currency": "CAD",
+          "tco_total": 1319420.67,
+          "capex_vehicle_amortized": 1120031.25,
+          "capex_infra_amortized": 110351.29,
+          "opex_fuel": 38014.52,
+          "opex_maintenance": 51023.62,
+          "incentives_applied": 0.0,
+          "lifecycle_co2e_tons": 0.828,
+          "hydrogen_supply": "onsite_electrolysis"
+        },
+        "cng": {
+          "currency": "CAD",
+          "tco_total": 359145.2,
+          "capex_vehicle_amortized": 183800.0,
+          "capex_infra_amortized": 41355.0,
+          "opex_fuel": 99252.0,
+          "opex_maintenance": 34738.2,
+          "incentives_applied": 0.0,
+          "lifecycle_co2e_tons": 135.583,
+          "hydrogen_supply": null
+        },
+        "biodiesel": {
+          "currency": "CAD",
+          "tco_total": 394014.59,
+          "capex_vehicle_amortized": 160825.0,
+          "capex_infra_amortized": 0.0,
+          "opex_fuel": 192248.14,
+          "opex_maintenance": 40941.45,
+          "incentives_applied": 0.0,
+          "lifecycle_co2e_tons": 166.061,
+          "hydrogen_supply": null
+        }
+      }
+    },
+    "QC/transit_short_haul": {
+      "grid_factor_lb_per_mwh": 2.8,
+      "verdict": {
+        "winner_pathway": "bev",
+        "payback_years": null,
+        "emissions_reduction_pct": 99.9
+      },
+      "pathways": {
+        "diesel": {
+          "currency": "CAD",
+          "tco_total": 953300.45,
+          "capex_vehicle_amortized": 551400.0,
+          "capex_infra_amortized": 0.0,
+          "opex_fuel": 256330.85,
+          "opex_maintenance": 145569.6,
+          "incentives_applied": 0.0,
+          "lifecycle_co2e_tons": 275.538,
+          "hydrogen_supply": null
+        },
+        "bev": {
+          "currency": "CAD",
+          "tco_total": 1196618.81,
+          "capex_vehicle_amortized": 1019295.06,
+          "capex_infra_amortized": 46214.21,
+          "opex_fuel": 15866.93,
+          "opex_maintenance": 115242.6,
+          "incentives_applied": 0.0,
+          "lifecycle_co2e_tons": 0.346,
+          "hydrogen_supply": null
+        },
+        "hydrogen": {
+          "currency": "CAD",
+          "tco_total": 1640601.18,
+          "capex_vehicle_amortized": 1324885.54,
+          "capex_infra_amortized": 115752.8,
+          "opex_fuel": 51868.69,
+          "opex_maintenance": 148094.14,
+          "incentives_applied": 0.0,
+          "lifecycle_co2e_tons": 1.13,
+          "hydrogen_supply": "onsite_electrolysis"
+        },
+        "cng": {
+          "currency": "CAD",
+          "tco_total": 989799.01,
+          "capex_vehicle_amortized": 660531.25,
+          "capex_infra_amortized": 41355.0,
+          "opex_fuel": 142343.16,
+          "opex_maintenance": 145569.6,
+          "incentives_applied": 0.0,
+          "lifecycle_co2e_tons": 194.448,
+          "hydrogen_supply": null
+        },
+        "biodiesel": {
+          "currency": "CAD",
+          "tco_total": 972216.98,
+          "capex_vehicle_amortized": 551400.0,
+          "capex_infra_amortized": 0.0,
+          "opex_fuel": 260690.42,
+          "opex_maintenance": 160126.56,
+          "incentives_applied": 0.0,
+          "lifecycle_co2e_tons": 225.181,
+          "hydrogen_supply": null
+        }
+      }
+    },
+    "TX/school_bus_typeC": {
+      "grid_factor_lb_per_mwh": 736.6,
+      "verdict": {
+        "winner_pathway": "bev",
+        "payback_years": null,
+        "emissions_reduction_pct": 66.5
+      },
+      "pathways": {
+        "diesel": {
+          "currency": "USD",
+          "tco_total": 220666.67,
+          "capex_vehicle_amortized": 116666.67,
+          "capex_infra_amortized": 0.0,
+          "opex_fuel": 77000.0,
+          "opex_maintenance": 27000.0,
+          "incentives_applied": 0.0,
+          "lifecycle_co2e_tons": 203.21,
+          "hydrogen_supply": null
+        },
+        "bev": {
+          "currency": "USD",
+          "tco_total": 416755.97,
+          "capex_vehicle_amortized": 354166.67,
+          "capex_infra_amortized": 12060.0,
+          "opex_fuel": 27540.0,
+          "opex_maintenance": 22989.3,
+          "incentives_applied": 0.0,
+          "lifecycle_co2e_tons": 68.16,
+          "hydrogen_supply": null
+        },
+        "hydrogen": {
+          "currency": "USD",
+          "tco_total": 1012154.6,
+          "capex_vehicle_amortized": 812500.0,
+          "capex_infra_amortized": 79539.73,
+          "opex_fuel": 83835.0,
+          "opex_maintenance": 36279.88,
+          "incentives_applied": 0.0,
+          "lifecycle_co2e_tons": 207.486,
+          "hydrogen_supply": "onsite_electrolysis"
+        },
+        "cng": {
+          "currency": "USD",
+          "tco_total": 260533.33,
+          "capex_vehicle_amortized": 133333.33,
+          "capex_infra_amortized": 30000.0,
+          "opex_fuel": 72000.0,
+          "opex_maintenance": 25200.0,
+          "incentives_applied": 0.0,
+          "lifecycle_co2e_tons": 135.583,
+          "hydrogen_supply": null
+        },
+        "biodiesel": {
+          "currency": "USD",
+          "tco_total": 221971.75,
+          "capex_vehicle_amortized": 116666.67,
+          "capex_infra_amortized": 0.0,
+          "opex_fuel": 78305.08,
+          "opex_maintenance": 27000.0,
+          "incentives_applied": 0.0,
+          "lifecycle_co2e_tons": 166.061,
+          "hydrogen_supply": null
+        }
+      }
+    },
+    "TX/transit_short_haul": {
+      "grid_factor_lb_per_mwh": 736.6,
+      "verdict": {
+        "winner_pathway": "bev",
+        "payback_years": null,
+        "emissions_reduction_pct": 72.5
+      },
+      "pathways": {
+        "diesel": {
+          "currency": "USD",
+          "tco_total": 610006.78,
+          "capex_vehicle_amortized": 400000.0,
+          "capex_infra_amortized": 0.0,
+          "opex_fuel": 104406.78,
+          "opex_maintenance": 105600.0,
+          "incentives_applied": 0.0,
+          "lifecycle_co2e_tons": 275.538,
+          "hydrogen_supply": null
+        },
+        "bev": {
+          "currency": "USD",
+          "tco_total": 887166.33,
+          "capex_vehicle_amortized": 739423.33,
+          "capex_infra_amortized": 33525.0,
+          "opex_fuel": 30618.0,
+          "opex_maintenance": 83600.0,
+          "incentives_applied": 0.0,
+          "lifecycle_co2e_tons": 75.778,
+          "hydrogen_supply": null
+        },
+        "hydrogen": {
+          "currency": "USD",
+          "tco_total": 1265196.28,
+          "capex_vehicle_amortized": 961106.67,
+          "capex_infra_amortized": 83271.54,
+          "opex_fuel": 114388.2,
+          "opex_maintenance": 106429.88,
+          "incentives_applied": 0.0,
+          "lifecycle_co2e_tons": 283.104,
+          "hydrogen_supply": "onsite_electrolysis"
+        },
+        "cng": {
+          "currency": "USD",
+          "tco_total": 718026.12,
+          "capex_vehicle_amortized": 479166.67,
+          "capex_infra_amortized": 30000.0,
+          "opex_fuel": 103259.45,
+          "opex_maintenance": 105600.0,
+          "incentives_applied": 0.0,
+          "lifecycle_co2e_tons": 194.448,
+          "hydrogen_supply": null
+        },
+        "biodiesel": {
+          "currency": "USD",
+          "tco_total": 611782.49,
+          "capex_vehicle_amortized": 400000.0,
+          "capex_infra_amortized": 0.0,
+          "opex_fuel": 106182.49,
+          "opex_maintenance": 105600.0,
+          "incentives_applied": 0.0,
+          "lifecycle_co2e_tons": 225.181,
+          "hydrogen_supply": null
+        }
+      }
+    },
+    "WA/school_bus_typeC": {
+      "grid_factor_lb_per_mwh": 635.3,
+      "verdict": {
+        "winner_pathway": "bev",
+        "payback_years": null,
+        "emissions_reduction_pct": 71.1
+      },
+      "pathways": {
+        "diesel": {
+          "currency": "USD",
+          "tco_total": 220666.67,
+          "capex_vehicle_amortized": 116666.67,
+          "capex_infra_amortized": 0.0,
+          "opex_fuel": 77000.0,
+          "opex_maintenance": 27000.0,
+          "incentives_applied": 0.0,
+          "lifecycle_co2e_tons": 203.21,
+          "hydrogen_supply": null
+        },
+        "bev": {
+          "currency": "USD",
+          "tco_total": 416755.97,
+          "capex_vehicle_amortized": 354166.67,
+          "capex_infra_amortized": 12060.0,
+          "opex_fuel": 27540.0,
+          "opex_maintenance": 22989.3,
+          "incentives_applied": 0.0,
+          "lifecycle_co2e_tons": 58.786,
+          "hydrogen_supply": null
+        },
+        "hydrogen": {
+          "currency": "USD",
+          "tco_total": 1012154.6,
+          "capex_vehicle_amortized": 812500.0,
+          "capex_infra_amortized": 79539.73,
+          "opex_fuel": 83835.0,
+          "opex_maintenance": 36279.88,
+          "incentives_applied": 0.0,
+          "lifecycle_co2e_tons": 178.952,
+          "hydrogen_supply": "onsite_electrolysis"
+        },
+        "cng": {
+          "currency": "USD",
+          "tco_total": 260533.33,
+          "capex_vehicle_amortized": 133333.33,
+          "capex_infra_amortized": 30000.0,
+          "opex_fuel": 72000.0,
+          "opex_maintenance": 25200.0,
+          "incentives_applied": 0.0,
+          "lifecycle_co2e_tons": 135.583,
+          "hydrogen_supply": null
+        },
+        "biodiesel": {
+          "currency": "USD",
+          "tco_total": 221971.75,
+          "capex_vehicle_amortized": 116666.67,
+          "capex_infra_amortized": 0.0,
+          "opex_fuel": 78305.08,
+          "opex_maintenance": 27000.0,
+          "incentives_applied": 0.0,
+          "lifecycle_co2e_tons": 166.061,
+          "hydrogen_supply": null
+        }
+      }
+    },
+    "WA/transit_short_haul": {
+      "grid_factor_lb_per_mwh": 635.3,
+      "verdict": {
+        "winner_pathway": "bev",
+        "payback_years": null,
+        "emissions_reduction_pct": 76.3
+      },
+      "pathways": {
+        "diesel": {
+          "currency": "USD",
+          "tco_total": 610006.78,
+          "capex_vehicle_amortized": 400000.0,
+          "capex_infra_amortized": 0.0,
+          "opex_fuel": 104406.78,
+          "opex_maintenance": 105600.0,
+          "incentives_applied": 0.0,
+          "lifecycle_co2e_tons": 275.538,
+          "hydrogen_supply": null
+        },
+        "bev": {
+          "currency": "USD",
+          "tco_total": 887166.33,
+          "capex_vehicle_amortized": 739423.33,
+          "capex_infra_amortized": 33525.0,
+          "opex_fuel": 30618.0,
+          "opex_maintenance": 83600.0,
+          "incentives_applied": 0.0,
+          "lifecycle_co2e_tons": 65.356,
+          "hydrogen_supply": null
+        },
+        "hydrogen": {
+          "currency": "USD",
+          "tco_total": 1265196.28,
+          "capex_vehicle_amortized": 961106.67,
+          "capex_infra_amortized": 83271.54,
+          "opex_fuel": 114388.2,
+          "opex_maintenance": 106429.88,
+          "incentives_applied": 0.0,
+          "lifecycle_co2e_tons": 244.17,
+          "hydrogen_supply": "onsite_electrolysis"
+        },
+        "cng": {
+          "currency": "USD",
+          "tco_total": 718026.12,
+          "capex_vehicle_amortized": 479166.67,
+          "capex_infra_amortized": 30000.0,
+          "opex_fuel": 103259.45,
+          "opex_maintenance": 105600.0,
+          "incentives_applied": 0.0,
+          "lifecycle_co2e_tons": 194.448,
+          "hydrogen_supply": null
+        },
+        "biodiesel": {
+          "currency": "USD",
+          "tco_total": 611782.49,
+          "capex_vehicle_amortized": 400000.0,
+          "capex_infra_amortized": 0.0,
+          "opex_fuel": 106182.49,
+          "opex_maintenance": 105600.0,
+          "incentives_applied": 0.0,
+          "lifecycle_co2e_tons": 225.181,
+          "hydrogen_supply": null
+        }
+      }
+    }
+  }
+}
