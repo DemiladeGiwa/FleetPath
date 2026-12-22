@@ -1,3 +1,4 @@
+import logging
 from typing import Dict, List, Optional
 
 from fastapi import FastAPI, HTTPException
@@ -14,10 +15,12 @@ from engine.models import (
     PaybackVectorItem,
 )
 from engine.resolver import resolve_input_payload
-from engine.tco_calculator import calculate_pathway_tco, round_half_up, INFRA_LIFESPAN_YEARS
+from engine.tco_calculator import applied_user_grant, calculate_pathway_tco, round_half_up, INFRA_LIFESPAN_YEARS
 from engine.emissions_calculator import calculate_pathway_emissions, UnknownRegionError
 from engine.assumptions_tracker import track_pathway_assumptions, get_static_assumptions, dedupe_assumptions
 from api.report_generator import generate_fleet_report_pdf
+
+logger = logging.getLogger(__name__)
 
 app = FastAPI(title="FleetPath Core Engine API", version="1.0")
 # DISCLOSED CHANGE: the Vite dev server may expose the UI as 127.0.0.1 rather
@@ -40,6 +43,8 @@ _PATHWAY_DISPLAY_NAMES = {
 }
 
 _DEFAULT_COST_WEIGHT = 0.60
+
+INTERNAL_ERROR_DETAIL = "The calculation failed on the server. Check the inputs and try again."
 
 
 # DISCLOSED CHANGE: corrected this docstring to match the current USD/CAD behavior.
@@ -161,8 +166,8 @@ def _compute_verdict(
         winner_infra_capex_total = winner_result.capex_infra_amortized * INFRA_LIFESPAN_YEARS
         diesel_vehicle_capex_total = diesel.capex_vehicle_amortized * fleet_lifecycle_years
 
-        # DISCLOSED CHANGE: treat incentive_credits_usd (user_grant) as a reduction of upfront capital in incremental_capex
-        winner_total_capex = (winner_vehicle_capex_total + winner_infra_capex_total) - user_grant
+        winner_upfront = winner_vehicle_capex_total + winner_infra_capex_total
+        winner_total_capex = winner_upfront - applied_user_grant(user_grant, winner_upfront)
         incremental_capex = winner_total_capex - diesel_vehicle_capex_total
         diesel_annual_opex = diesel.opex_fuel + diesel.opex_maintenance
         winner_annual_opex = winner_result.opex_fuel + winner_result.opex_maintenance
@@ -229,10 +234,9 @@ def build_advanced_dashboard(
     years_axis = list(range(fleet_lifecycle_years + 1))
     vectors = []
     for ft, metric in pathways.items():
-        # DISCLOSED CHANGE: year 0 upfront capital already reflects statutory PETS/ITC
-        # netted before amortization. Only subtract non-netted user grants for non-diesel pathways.
-        grant_deduction = 0.0 if ft == "diesel" else user_grant
-        year_0 = _upfront_capital(metric, fleet_lifecycle_years) - grant_deduction
+        # PETS and the ITC are already netted from capital; only the user grant is not.
+        upfront = _upfront_capital(metric, fleet_lifecycle_years)
+        year_0 = upfront if ft == "diesel" else upfront - applied_user_grant(user_grant, upfront)
         annual_opex = metric.opex_fuel + metric.opex_maintenance
         costs = [round(year_0 + t * annual_opex, 2) for t in range(fleet_lifecycle_years + 1)]
         vectors.append(PaybackVectorItem(fuel_type=ft, currency=currency, cumulative_cost_by_year=costs))
@@ -289,10 +293,11 @@ def health_check():
 def calculate_fleet_pathways(payload: FleetInputPayload):
     try:
         return run_calculation_pipeline(payload)
-    except UnknownRegionError as e:  # DISCLOSED CHANGE: return 400 for unknown region codes
+    except UnknownRegionError as e:
         raise HTTPException(status_code=400, detail=str(e))
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+    except Exception:
+        logger.exception("Calculation failed")
+        raise HTTPException(status_code=500, detail=INTERNAL_ERROR_DETAIL)
 
 
 @app.post("/api/v1/report")
@@ -305,7 +310,8 @@ def generate_fleet_report(payload: FleetInputPayload):
             media_type="application/pdf",
             headers={"Content-Disposition": "attachment; filename=fleetpath_report.pdf"},
         )
-    except UnknownRegionError as e:  # DISCLOSED CHANGE: return 400 for unknown region codes
+    except UnknownRegionError as e:
         raise HTTPException(status_code=400, detail=str(e))
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+    except Exception:
+        logger.exception("Calculation failed")
+        raise HTTPException(status_code=500, detail=INTERNAL_ERROR_DETAIL)

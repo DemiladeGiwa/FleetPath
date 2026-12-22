@@ -36,35 +36,34 @@ class FleetConfig(BaseModel):
     annual_mileage_per_vehicle: float = Field(
         default=12000.0,
         gt=0.0,
+        le=200_000.0,
         description="Annual miles operated per vehicle",
     )
     lifecycle_years: int = Field(
         default=12,
         gt=0,
+        le=30,
         description="Fleet lifecycle analysis horizon in years",
     )
 
 
 class OverridesConfig(BaseModel):
-    # NOTE: these overrides remain currency-unlabeled inputs. Not addressed
-    # in this change set -- flagged separately, see delivery notes.
-    # DISCLOSED CHANGE (override arithmetic safety): a negative override
-    # previously flowed directly into arithmetic and produced silently distorted
-    # TCO/OpEx sums with no error; now rejected with a clean 422.
+    # Money overrides use the region's currency: CAD for Canadian provinces,
+    # USD for US states.
     electricity_rate_kwh: Optional[float] = Field(
         default=None,
         ge=0.0,
-        description="Optional override for electricity rate per kWh",
+        description="Optional electricity rate per kWh, in the region's currency",
     )
     diesel_price_gal: Optional[float] = Field(
         default=None,
         ge=0.0,
-        description="Optional override for diesel reference price per gallon",
+        description="Optional diesel price per US gallon, in the region's currency",
     )
     incentive_credits_usd: Optional[float] = Field(
         default=0.0,
         ge=0.0,
-        description="Optional total upfront purchase incentive or rebate credits",
+        description="Optional total upfront grant, in the region's currency; capped at each pathway's upfront capital",
     )
     # DISCLOSED CHANGE (scoring-policy control): exposes the verdict
     # scorer's cost/carbon blend weight as a real user input instead of a

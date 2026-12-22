@@ -1,7 +1,9 @@
 import pytest
 
-from api.main import calculate_fleet_pathways
-from engine.models import FleetInputPayload, OverridesConfig, RegionConfig
+from pydantic import ValidationError
+
+from api.main import calculate_fleet_pathways, run_calculation_pipeline
+from engine.models import FleetConfig, FleetInputPayload, OverridesConfig, RegionConfig
 from engine.tco_calculator import calculate_pathway_tco
 
 
@@ -164,3 +166,20 @@ def test_unknown_region_code_rejected_with_400():
     assert "ZZ" in body.get("detail", "")
 
 
+def test_grant_cannot_push_cost_below_running_cost():
+    payload = FleetInputPayload(overrides=OverridesConfig(incentive_credits_usd=1e9))
+    output = run_calculation_pipeline(payload)
+    for pathway in output.pathways:
+        running_cost = pathway.opex_fuel + pathway.opex_maintenance
+        if pathway.fuel_type == "diesel":
+            assert pathway.incentives_applied == 0.0
+        else:
+            assert pathway.tco_total == pytest.approx(running_cost, abs=0.05)
+    for vector in output.advanced.payback_vector:
+        assert vector.cumulative_cost_by_year[0] >= 0
+
+
+@pytest.mark.parametrize("field,value", [("annual_mileage_per_vehicle", 200_001), ("lifecycle_years", 31)])
+def test_fleet_inputs_match_the_wizard_limits(field, value):
+    with pytest.raises(ValidationError):
+        FleetConfig(**{field: value})

@@ -227,6 +227,11 @@ def _amortize_infra_capex(total_infra_capex: float) -> float:
     return total_infra_capex / INFRA_LIFESPAN_YEARS
 
 
+def applied_user_grant(user_grant: float, upfront_capital: float) -> float:
+    """A grant reduces upfront capital and cannot exceed it."""
+    return min(user_grant, max(upfront_capital, 0.0))
+
+
 def _region_flags(inputs: FleetInputPayload):
     region_info = _resolve_region(inputs.region.state_prov)
     province = region_info.get("code", "")
@@ -631,7 +636,10 @@ def calculate_pathway_tco(fuel_type: str, inputs: FleetInputPayload) -> PathwayO
 
     capex_vehicle_amortized = _amortize_vehicle_capex(raw["capex_vehicle_total"], inputs.fleet.lifecycle_years)
     capex_infra_amortized = _amortize_infra_capex(raw["total_infra_capex"])
-    user_incentives = inputs.overrides.incentive_credits_usd or 0.0
+    user_incentives = applied_user_grant(
+        inputs.overrides.incentive_credits_usd or 0.0,
+        raw["capex_vehicle_total"] + raw["total_infra_capex"],
+    )
     if fuel_type == "diesel":
         incentives_applied = 0.0
         annualized_grant = 0.0
@@ -639,9 +647,13 @@ def calculate_pathway_tco(fuel_type: str, inputs: FleetInputPayload) -> PathwayO
         h2_itc = raw.get("h2_itc_incentive_usd", 0.0)
         qc_pets = raw.get("qc_pets_incentive_cad", 0.0)
         incentives_applied = user_incentives + h2_itc + qc_pets
-        # DISCLOSED CHANGE: treat user_incentives like PETS/ITC as upfront capital reduction,
-        # subtracting grant / lifecycle_years from annualized tco_total instead of the whole grant.
-        annualized_grant = user_incentives / inputs.fleet.lifecycle_years
+        # The grant pays for vehicles first, then infrastructure, and is spread
+        # over the life of whatever it paid for.
+        vehicle_share = min(user_incentives, raw["capex_vehicle_total"])
+        infra_share = user_incentives - vehicle_share
+        annualized_grant = _amortize_vehicle_capex(
+            vehicle_share, inputs.fleet.lifecycle_years
+        ) + _amortize_infra_capex(infra_share)
 
     tco_total = (
         capex_vehicle_amortized
