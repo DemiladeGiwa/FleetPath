@@ -61,7 +61,8 @@ _METHODOLOGY_FOOTNOTE = (
     "NLR Fuel Cell Electric Bus Status Report 2025; NREL H2A and DOE Hydrogen Program Records 19009, 21002 "
     "and 24005 for hydrogen stations; ANL 2022 hydrogen life-cycle analysis; EPA eGRID 2023 Rev 2 grid "
     "emission factors (US); Environment and Climate Change Canada Emission Factors and Reference Values v4.0 "
-    "(NIR 1990-2024) provincial electricity consumption intensities (Canada). Every figure is in the assumptions registry "
+    "(NIR 1990-2024) provincial electricity consumption intensities (Canada). Carbon covers fuel burned in the "
+    "vehicle (EIA) and electricity or hydrogen production, not oil and gas production. Every figure is in the assumptions registry "
     "with its source. This is a decision-support estimate, not a procurement guarantee."
 )
 

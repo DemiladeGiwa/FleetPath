@@ -38,18 +38,25 @@ def _load(name):
 
 
 def test_diesel_emissions_hand_computed():
-    # 120,000 mi / 6.0 mpg = 20,000 gal x 22.4 lb/gal / 2,204.62 lb/t
-    assert calculate_pathway_emissions("diesel", _payload()) == pytest.approx(203.210, abs=0.001)
+    # 120,000 mi / 6.0 mpg = 20,000 gal x 22.45 lb/gal / 2,204.62 lb/t
+    assert calculate_pathway_emissions("diesel", _payload()) == pytest.approx(203.663, abs=0.001)
 
 
 def test_biodiesel_emissions_hand_computed():
-    # 120,000 mi / 5.9 mpg x 18.0 lb/gal / 2,204.62
-    assert calculate_pathway_emissions("biodiesel", _payload()) == pytest.approx(166.061, abs=0.001)
+    # 120,000 mi / 5.9 mpg x 17.96 lb/gal / 2,204.62
+    assert calculate_pathway_emissions("biodiesel", _payload()) == pytest.approx(165.692, abs=0.001)
 
 
 def test_cng_emissions_hand_computed():
-    # 120,000 mi / 5.5 mi per DGE x 13.7 lb/DGE / 2,204.62
-    assert calculate_pathway_emissions("cng", _payload()) == pytest.approx(135.583, abs=0.001)
+    # 120,000 mi / 5.5 mi per DGE x 16.7 lb/DGE / 2,204.62
+    assert calculate_pathway_emissions("cng", _payload()) == pytest.approx(165.273, abs=0.001)
+
+
+def test_cng_factor_is_not_below_what_burning_the_gas_releases():
+    # 6.384 lb CNG per DGE x 22,453 Btu/lb x 116.65 lb CO2 per million Btu
+    combustion_floor = 6.384 * 22453 / 1e6 * 116.65
+    stored = _load("afleet_baselines.json")["cng"]["emissions"]["carbon_intensity_combustion"]["default"]
+    assert stored == pytest.approx(combustion_floor, rel=0.01)
 
 
 def test_bev_emissions_hand_computed_mild_climate():

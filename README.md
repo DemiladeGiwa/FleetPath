@@ -21,7 +21,7 @@ A region only appears once it has a cited grid factor and fuel/electricity price
 ## How it works
 
 - **Cost:** vehicle capital is spread over the holding period the fleet enters; infrastructure over 20 years. Both are added to one year of fuel and maintenance. Canadian results are in CAD: provincial diesel and electricity prices are native CAD, and US-only baselines are converted at a dated Bank of Canada rate.
-- **Carbon:** annual tons CO2e from regional grid factors (EPA eGRID, ECCC NIR) and well-to-wheel fuel factors (Argonne GREET).
+- **Carbon:** annual tonnes CO2e from burning fuel in the vehicle (EIA) and from producing electricity (EPA eGRID, ECCC) or hydrogen. Oil and gas production, refining and methane leakage are not included, so diesel, B20 and CNG are understated by roughly a fifth to a third (compared with AFLEET Online well-to-wheels results).
 - **Verdict:** a blend of the cost and carbon scores. The default is 60% cost / 40% carbon, and the fleet can change it. If the winner costs more per year than diesel, the verdict says so. A payback is only reported if it lands inside the holding period.
 - **Hydrogen:** two supply options are modeled, delivered liquid hydrogen and on-site electrolysis, and the cheaper one is reported. Canada's Clean Hydrogen ITC applies only to a private contractor's on-site electrolysis equipment, at the rate tier implied by its modeled carbon intensity.
 - **Incentives:** Quebec's PETS rebate for electric school buses, the Clean Hydrogen ITC as above, and any grant the fleet enters. All of them reduce upfront capital.

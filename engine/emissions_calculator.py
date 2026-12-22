@@ -113,7 +113,7 @@ def _calc_diesel_emissions(inputs: FleetInputPayload) -> float:
     fleet = inputs.fleet
 
     mpg = diesel["fuel_economy"][fuel_economy_key(fleet.vehicle_type, "diesel")]["default"]
-    lb_per_gallon = diesel["emissions"]["carbon_intensity_wtw"]["default"]
+    lb_per_gallon = diesel["emissions"]["carbon_intensity_combustion"]["default"]
 
     total_miles = fleet.vehicle_count * fleet.annual_mileage_per_vehicle
     gallons = total_miles / mpg
@@ -127,7 +127,7 @@ def _calc_biodiesel_emissions(inputs: FleetInputPayload) -> float:
     fleet = inputs.fleet
 
     mpg = biodiesel["fuel_economy"][fuel_economy_key(fleet.vehicle_type, "biodiesel")]["default"]
-    lb_per_gallon = biodiesel["emissions"]["carbon_intensity_wtw"]["default"]
+    lb_per_gallon = biodiesel["emissions"]["carbon_intensity_combustion"]["default"]
 
     total_miles = fleet.vehicle_count * fleet.annual_mileage_per_vehicle
     gallons = total_miles / mpg
@@ -141,7 +141,7 @@ def _calc_cng_emissions(inputs: FleetInputPayload) -> float:
     fleet = inputs.fleet
 
     dge_per_mile = 1.0 / cng["fuel_economy"][fuel_economy_key(fleet.vehicle_type, "cng")]["default"]
-    lb_per_dge = cng["emissions"]["carbon_intensity_wtw"]["default"]
+    lb_per_dge = cng["emissions"]["carbon_intensity_combustion"]["default"]
 
     total_miles = fleet.vehicle_count * fleet.annual_mileage_per_vehicle
     dge_consumed = total_miles * dge_per_mile

@@ -84,11 +84,12 @@
       }
     },
     "emissions": {
-      "carbon_intensity_wtw": {
-        "default": 22.4,
-        "unit": "lb CO2e/gallon (WTW)",
+      "carbon_intensity_combustion": {
+        "default": 22.45,
+        "unit": "lb CO2/gallon (combustion)",
         "param_id": "REF_CI_DIESEL_GHG",
-        "source": "Argonne ANL GREET 2023 (via AFLEET)"
+        "source": "U.S. EIA, Carbon Dioxide Emissions Coefficients by Fuel",
+        "note": "Fuel burned in the vehicle. Oil production and refining are not included."
       }
     },
     "fuel_price": {
@@ -578,11 +579,12 @@
       }
     },
     "emissions": {
-      "carbon_intensity_wtw": {
-        "default": 13.7,
-        "unit": "lb CO2e/DGE (WTW)",
+      "carbon_intensity_combustion": {
+        "default": 16.7,
+        "unit": "lb CO2/DGE (combustion)",
         "param_id": "REF_CI_CNG_GHG",
-        "source": "Argonne ANL GREET 2023"
+        "source": "Derived: U.S. EIA natural gas coefficient (116.65 lb CO2/MMBtu) x AFDC fuel properties (6.384 lb CNG per DGE, 22,453 Btu/lb HHV)",
+        "note": "Fuel burned in the vehicle. Gas production, compression and methane leakage are not included."
       }
     },
     "fuel_price": {
@@ -676,12 +678,12 @@
       }
     },
     "emissions": {
-      "carbon_intensity_wtw": {
-        "default": 18.0,
-        "unit": "lb CO2e/gallon (WTW)",
+      "carbon_intensity_combustion": {
+        "default": 17.96,
+        "unit": "lb CO2/gallon (combustion, fossil share)",
         "param_id": "REF_CI_B20_GHG",
-        "source": "Argonne ANL GREET 2023",
-        "note": "~20% reduction vs. diesel"
+        "source": "Derived: 80% petroleum share x U.S. EIA diesel coefficient (22.45 lb CO2/gal)",
+        "note": "CO2 from the 20% biodiesel share is counted as zero (biogenic). Fuel production is not included."
       }
     },
     "fuel_price": {
