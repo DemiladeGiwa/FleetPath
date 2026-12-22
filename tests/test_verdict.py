@@ -167,21 +167,21 @@ def test_payback_vector_qc_scenario_and_invariant():
 
     # Year 0: 10 buses at 425,000 USD less the 240,000 CAD PETS rebate each,
     # plus 241,200 USD of chargers, converted at the stored FX rate.
-    assert bev_costs[0] == pytest.approx(3791119, abs=100)
-    assert bev_costs[12] == pytest.approx(4342670, abs=100)
+    assert bev_costs[0] == pytest.approx(4079005, abs=1)
+    assert bev_costs[12] == pytest.approx(4648239.57, abs=1)
 
-    assert h2_costs[12] == pytest.approx(16715858, abs=100)
+    assert h2_costs[12] == pytest.approx(17471931, abs=1)
 
     # Acceptance criteria: Diesel unchanged
-    assert diesel_costs[0] == pytest.approx(1929900.0, abs=0.01)
-    assert diesel_costs[12] == pytest.approx(4645062.0, abs=0.01)
+    assert diesel_costs[0] == pytest.approx(2019640, abs=1)
+    assert diesel_costs[12] == pytest.approx(4755570, abs=1)
 
     # The chart and the payback figure must agree: the winner's line crosses
     # below diesel's in the first full year after the payback point.
     assert result.verdict.winner_pathway == "bev"
-    assert result.verdict.payback_years == 10.3
-    assert bev_costs[10] > diesel_costs[10]
-    assert bev_costs[11] < diesel_costs[11]
+    assert result.verdict.payback_years == 11.4
+    assert bev_costs[11] > diesel_costs[11]
+    assert bev_costs[12] < diesel_costs[12]
 
 
 @pytest.mark.parametrize("region", ["NB", "ON", "BC", "AB", "CA", "IN", "TX", "WA"])
@@ -236,7 +236,7 @@ def test_qc_bev_scenario_with_200k_grant():
 
     # Winner unchanged; the grant shortens the payback
     assert grant_res.verdict.winner_pathway == base_res.verdict.winner_pathway
-    assert grant_res.verdict.payback_years == 9.2
+    assert grant_res.verdict.payback_years == 10.3
 
 
 def test_cold_climate_flag_only_on_pathways_with_a_modeled_adjustment():

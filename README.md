@@ -62,7 +62,13 @@ python -m pytest -q
 
 `tests/test_engine_snapshot.py` pins full results for every region and vehicle class. After a deliberate data or method change, run `python scripts/snapshot_engine_results.py` and review the fixture diff.
 
-`scripts/refresh_fx_snapshot.py` refreshes the Bank of Canada USD/CAD rate in `data/fx_rates.json`. A scheduled GitHub Action runs it on weekdays and opens a pull request when the rate changes.
+Refresh these together, and check that each entry's date moves:
+
+- **Exchange rate:** run `python scripts/refresh_fx_snapshot.py`. The scheduled GitHub Action for this is switched off.
+- **US diesel and electricity:** `us_regional_pricing` in `data/afleet_baselines.json`, from EIA.
+- **Canadian diesel and electricity:** `canadian_regional_pricing` in the same file, from NRCan and Hydro-Québec.
+- **Grid factors:** `data/grid_factors.json`, when EPA or ECCC publishes a new edition.
+- **Quebec PETS rebate:** `bev.incentives` in `data/afleet_baselines.json`, when the program terms change.
 
 ## License
 

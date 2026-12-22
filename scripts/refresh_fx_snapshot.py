@@ -67,12 +67,9 @@ def write_snapshot(rate: float, obs_date: str) -> None:
             "rate_observation_date": obs_date,
             "snapshot_generated_at_utc": generated_at_utc,
             "note": (
-                "Refreshed offline once daily by scripts/refresh_fx_snapshot.py. "
-                "The running server never calls this API directly -- it reads this "
-                "static file, same as every other baseline in data/. If this file's "
-                "rate_observation_date is more than a few days stale, the scheduled "
-                "refresh has failed and should be investigated before the figure is "
-                "trusted for a report."
+                "Converts US-sourced costs to CAD for Canadian regions. The server "
+                "reads this file and never calls the API. Refresh with "
+                "scripts/refresh_fx_snapshot.py before relying on Canadian results."
             ),
         }
     }
