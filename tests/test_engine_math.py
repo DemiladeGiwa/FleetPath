@@ -95,24 +95,34 @@ def test_electrolysis_carbon_intensity_hand_computed():
 
 
 def test_diesel_tco_hand_computed_us():
-    # capex 140,000 x 10 / 12 + fuel 20,000 gal x 3.85 + maintenance 120,000 mi x 0.225
+    # capex 140,000 x 10 / 12 + fuel 20,000 gal x 6.522 + maintenance 120,000 mi x 0.225
     result = calculate_pathway_tco("diesel", _payload("CA"))
     assert result.currency == "USD"
     assert result.capex_vehicle_amortized == pytest.approx(116666.67, abs=0.01)
-    assert result.opex_fuel == pytest.approx(77000.00, abs=0.01)
+    assert result.opex_fuel == pytest.approx(130440.00, abs=0.01)
     assert result.opex_maintenance == pytest.approx(27000.00, abs=0.01)
-    assert result.tco_total == pytest.approx(220666.67, abs=0.01)
+    assert result.tco_total == pytest.approx(274106.67, abs=0.01)
 
 
 def test_bev_tco_hand_computed_us():
     # Chargers: 10 L2 at 3,000 + 3,000; 2 DCFC at 27,900 + 62,700 -> 241,200 over 20 yrs.
+    # Electricity: 204,000 kWh x 0.2739.
     # Charger O&M: hardware 85,800 x 0.005 + 12 x 255 comms + 85,800 x 0.07 / 20.
     result = calculate_pathway_tco("bev", _payload("CA"))
     assert result.capex_vehicle_amortized == pytest.approx(354166.67, abs=0.01)
     assert result.capex_infra_amortized == pytest.approx(12060.00, abs=0.01)
-    assert result.opex_fuel == pytest.approx(27540.00, abs=0.01)
+    assert result.opex_fuel == pytest.approx(55875.60, abs=0.01)
     assert result.opex_maintenance == pytest.approx(19200.00 + 429.00 + 3060.00 + 300.30, abs=0.01)
-    assert result.tco_total == pytest.approx(416755.97, abs=0.01)
+    assert result.tco_total == pytest.approx(445091.57, abs=0.01)
+
+
+def test_every_region_has_its_own_diesel_and_electricity_price():
+    baselines = _load("afleet_baselines.json")
+    for code, entry in _load("state_crosswalk.json").items():
+        table = "canadian_regional_pricing" if entry["country"] == "CA" else "us_regional_pricing"
+        prices = baselines[table][code]
+        assert prices["diesel"]["as_of_date"], code
+        assert prices["electricity"]["source_agency"], code
 
 
 def test_every_pathway_uses_the_regions_currency():

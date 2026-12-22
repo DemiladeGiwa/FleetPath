@@ -44,7 +44,7 @@ def test_diesel_price_override_produces_one_override_entry_and_changes_opex():
 
     override_entries = [a for a in override_diesel.assumptions if a.is_override]
     assert len(override_entries) == 1
-    assert override_entries[0].param_id == "REF_PRICE_DIESEL_GAL"
+    assert override_entries[0].param_id == "REF_PRICE_DIESEL_USD_IN"
     assert override_entries[0].value == 5.00
 
     # cross-check against the actual number, not just the flag: 10 vehicles

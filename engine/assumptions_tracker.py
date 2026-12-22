@@ -38,7 +38,6 @@ PARAM_LABELS: Dict[str, str] = {
     "REF_MAINT_CPM_DIESEL": "Diesel Maintenance Cost per Mile",
     "REF_FE_DIESEL_BUS_MPG": "Diesel Fuel Economy",
     "REF_CI_DIESEL_GHG": "Diesel Combustion Carbon Intensity",
-    "REF_PRICE_DIESEL_GAL": "Diesel Reference Price",
     "REF_CAPEX_VEH_BEV_BUS": "Battery-Electric Bus Purchase Price",
     "REF_MAINT_CPM_BEV": "BEV Maintenance Cost per Mile",
     "REF_FE_BEV_BUS_KWH": "BEV Energy Consumption",
@@ -83,7 +82,6 @@ PARAM_LABELS: Dict[str, str] = {
     "REF_INFRA_BEV_MAINT_PCT": "BEV Charger Annual Maintenance Rate",
     "REF_INFRA_BEV_WARRANT_PCT": "BEV Charger Warranty Cost Rate",
     "REF_INFRA_BEV_COMMS": "BEV Charger Annual Communications Cost",
-    "REF_PRICE_ELEC_KWH": "Electricity Reference Rate",
     "REF_CLIMATE_BEV_COLD_PENALTY": "BEV Cold-Climate Consumption Penalty",
     "REF_CAPEX_VEH_H2FC_BUS": "Hydrogen Fuel Cell Bus Purchase Price",
     "REF_MAINT_CPM_H2FC": "Hydrogen Bus Maintenance Cost per Mile",
@@ -109,6 +107,14 @@ PARAM_LABELS: Dict[str, str] = {
     "REF_CI_B20_GHG": "Biodiesel (B20) Combustion Carbon Intensity",
     "INFRA_LIFESPAN_YEARS": "Infrastructure Amortization Lifespan",
     "REF_BIODIESEL_COLD_MAINTENANCE_MULTIPLIER": "Biodiesel Cold-Climate Maintenance Multiplier",
+    "REF_PRICE_DIESEL_USD_CA": "Diesel Reference Price (California)",
+    "REF_PRICE_DIESEL_USD_IN": "Diesel Reference Price (Indiana)",
+    "REF_PRICE_DIESEL_USD_TX": "Diesel Reference Price (Texas)",
+    "REF_PRICE_DIESEL_USD_WA": "Diesel Reference Price (Washington)",
+    "REF_PRICE_ELEC_USD_CA": "Electricity Reference Rate (California)",
+    "REF_PRICE_ELEC_USD_IN": "Electricity Reference Rate (Indiana)",
+    "REF_PRICE_ELEC_USD_TX": "Electricity Reference Rate (Texas)",
+    "REF_PRICE_ELEC_USD_WA": "Electricity Reference Rate (Washington)",
     "REF_PRICE_DIESEL_CAD_NB": "Diesel Reference Price (New Brunswick)",
     "REF_PRICE_DIESEL_CAD_ON": "Diesel Reference Price (Ontario)",
     "REF_PRICE_DIESEL_CAD_QC": "Diesel Reference Price (Quebec)",
@@ -404,6 +410,7 @@ def _enable_tracking() -> None:
     if not isinstance(_tco._BASELINES, TrackedDict):
         _tco._BASELINES = TrackedDict(_tco._BASELINES)
         _tco._CA_REGIONAL_PRICING = _tco._BASELINES["canadian_regional_pricing"]
+        _tco._US_REGIONAL_PRICING = _tco._BASELINES["us_regional_pricing"]
     if not isinstance(_emissions._BASELINES, TrackedDict):
         _emissions._BASELINES = TrackedDict(_emissions._BASELINES)
     if not isinstance(_emissions._GRID_FACTORS, TrackedDict):

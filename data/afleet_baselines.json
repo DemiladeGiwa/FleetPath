@@ -91,14 +91,6 @@
         "source": "U.S. EIA, Carbon Dioxide Emissions Coefficients by Fuel",
         "note": "Fuel burned in the vehicle. Oil production and refining are not included."
       }
-    },
-    "fuel_price": {
-      "default_price_gal": {
-        "default": 3.85,
-        "unit": "USD/gal",
-        "param_id": "REF_PRICE_DIESEL_GAL",
-        "source": "U.S. EIA On-Highway Diesel Fuel Update"
-      }
     }
   },
   "bev": {
@@ -237,14 +229,6 @@
         "unit": "USD/charger/year",
         "param_id": "REF_INFRA_BEV_COMMS",
         "source": "Argonne ANL AFLEET 2023"
-      }
-    },
-    "fuel_price": {
-      "default_electricity_rate_usd_kwh": {
-        "default": 0.135,
-        "unit": "USD/kWh",
-        "param_id": "REF_PRICE_ELEC_KWH",
-        "source": "U.S. EIA Electricity Monthly (Commercial Sector)"
       }
     },
     "climate_adjustment": {
@@ -589,10 +573,10 @@
     },
     "fuel_price": {
       "default_price_dge": {
-        "default": 3.3,
+        "default": 3.5,
         "unit": "USD/DGE",
         "param_id": "REF_PRICE_CNG_DGE",
-        "source": "DOE Clean Cities Alternative Fuel Price Report"
+        "source": "U.S. DOE Clean Cities Alternative Fuel Price Report, July 2026: 3.10 USD/GGE x (6.384 / 5.660 lb CNG per DGE / GGE)"
       }
     },
     "infrastructure": {
@@ -686,15 +670,6 @@
         "note": "CO2 from the 20% biodiesel share is counted as zero (biogenic). Fuel production is not included."
       }
     },
-    "fuel_price": {
-      "default_price_gal": {
-        "default": 3.85,
-        "unit": "USD/gal",
-        "param_id": "REF_PRICE_DIESEL_GAL",
-        "source": "U.S. EIA On-Highway Diesel Fuel Update",
-        "note": "Uses diesel baseline; no B20 price premium/discount currently modeled"
-      }
-    },
     "climate_adjustment": {
       "cold_weather_maintenance_multiplier": {
         "default": 1.1,
@@ -703,6 +678,80 @@
         "source_agency": "Engineering estimate pending citation",
         "source": "Engineering estimate pending citation",
         "note": "10% maintenance premium for cold-weather gelling risk, fuel heater operation, and frequent fuel filter replacement when climate.cold_climate_flag == true"
+      }
+    }
+  },
+  "us_regional_pricing": {
+    "CA": {
+      "diesel": {
+        "default": 6.522,
+        "unit": "USD/gallon",
+        "param_id": "REF_PRICE_DIESEL_USD_CA",
+        "source_agency": "U.S. EIA, Gasoline and Diesel Fuel Update, on-highway diesel, California",
+        "as_of_date": "2026-12-14",
+        "note": "Retail price including taxes. B20 uses the same price."
+      },
+      "electricity": {
+        "default": 0.2739,
+        "unit": "USD/kWh",
+        "param_id": "REF_PRICE_ELEC_USD_CA",
+        "source_agency": "U.S. EIA, Electric Power Monthly Table 5.6.B, commercial sector, California, 2026 year to date",
+        "as_of_date": "2026-09",
+        "note": "State average. Demand charges are not modeled separately."
+      }
+    },
+    "IN": {
+      "diesel": {
+        "default": 4.828,
+        "unit": "USD/gallon",
+        "param_id": "REF_PRICE_DIESEL_USD_IN",
+        "source_agency": "U.S. EIA, Gasoline and Diesel Fuel Update, on-highway diesel, Midwest (PADD 2)",
+        "as_of_date": "2026-12-14",
+        "note": "Retail price including taxes. B20 uses the same price."
+      },
+      "electricity": {
+        "default": 0.139,
+        "unit": "USD/kWh",
+        "param_id": "REF_PRICE_ELEC_USD_IN",
+        "source_agency": "U.S. EIA, Electric Power Monthly Table 5.6.B, commercial sector, Indiana, 2026 year to date",
+        "as_of_date": "2026-09",
+        "note": "State average. Demand charges are not modeled separately."
+      }
+    },
+    "TX": {
+      "diesel": {
+        "default": 4.713,
+        "unit": "USD/gallon",
+        "param_id": "REF_PRICE_DIESEL_USD_TX",
+        "source_agency": "U.S. EIA, Gasoline and Diesel Fuel Update, on-highway diesel, Gulf Coast (PADD 3)",
+        "as_of_date": "2026-12-14",
+        "note": "Retail price including taxes. B20 uses the same price."
+      },
+      "electricity": {
+        "default": 0.0865,
+        "unit": "USD/kWh",
+        "param_id": "REF_PRICE_ELEC_USD_TX",
+        "source_agency": "U.S. EIA, Electric Power Monthly Table 5.6.B, commercial sector, Texas, 2026 year to date",
+        "as_of_date": "2026-09",
+        "note": "State average. Demand charges are not modeled separately."
+      }
+    },
+    "WA": {
+      "diesel": {
+        "default": 5.35,
+        "unit": "USD/gallon",
+        "param_id": "REF_PRICE_DIESEL_USD_WA",
+        "source_agency": "U.S. EIA, Gasoline and Diesel Fuel Update, on-highway diesel, West Coast less California",
+        "as_of_date": "2026-12-14",
+        "note": "Retail price including taxes. B20 uses the same price."
+      },
+      "electricity": {
+        "default": 0.1183,
+        "unit": "USD/kWh",
+        "param_id": "REF_PRICE_ELEC_USD_WA",
+        "source_agency": "U.S. EIA, Electric Power Monthly Table 5.6.B, commercial sector, Washington, 2026 year to date",
+        "as_of_date": "2026-09",
+        "note": "State average. Demand charges are not modeled separately."
       }
     }
   },

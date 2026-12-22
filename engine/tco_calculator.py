@@ -21,7 +21,8 @@ def _load_json(filename: str) -> Dict[str, Any]:
 
 _BASELINES: Dict[str, Any] = _load_json("afleet_baselines.json")
 _CROSSWALK: Dict[str, Any] = _load_json("state_crosswalk.json")
-_CA_REGIONAL_PRICING: Dict[str, Any] = _BASELINES.get("canadian_regional_pricing", {})
+_CA_REGIONAL_PRICING: Dict[str, Any] = _BASELINES["canadian_regional_pricing"]
+_US_REGIONAL_PRICING: Dict[str, Any] = _BASELINES["us_regional_pricing"]
 _FX_RATES: Dict[str, Any] = _load_json("fx_rates.json")
 
 _ENGINE_CONSTANTS = _BASELINES["engine_constants"]
@@ -235,26 +236,24 @@ def _region_flags(inputs: FleetInputPayload):
 
 def _calc_diesel_pathway(inputs: FleetInputPayload) -> Dict[str, Any]:
     diesel = _BASELINES["diesel"]
-    fleet, overrides = inputs.fleet, inputs.overrides
+    fleet = inputs.fleet
     vt = fleet.vehicle_type
 
-    from .assumptions_tracker import tracked_choice, tracked_fx_conversion  # local import avoids load-order coupling
+    from .assumptions_tracker import tracked_fx_conversion  # local import avoids load-order coupling
 
     region_info, province, is_canadian = _region_flags(inputs)
 
     if is_canadian:
         fx = _fx_rate_usd_to_cad()
         capex_vehicle_total = tracked_fx_conversion(diesel["capex"][capex_key(vt)], fx) * fleet.vehicle_count
-        ca_price_entry = _CA_REGIONAL_PRICING[province]["diesel"]
-        price_per_gal = tracked_choice(overrides.diesel_price_gal, ca_price_entry, value_key="default_price_per_gal_cad")
         maint_cpm = tracked_fx_conversion(diesel["maintenance"][maintenance_key(vt)], fx)
         currency = "CAD"
     else:
         capex_vehicle_total = diesel["capex"][capex_key(vt)]["default"] * fleet.vehicle_count
-        price_per_gal = tracked_choice(overrides.diesel_price_gal, diesel["fuel_price"]["default_price_gal"])
         maint_cpm = diesel["maintenance"][maintenance_key(vt)]["default"]
         currency = "USD"
 
+    price_per_gal = _diesel_price(inputs, province, is_canadian)
     mpg = diesel["fuel_economy"][fuel_economy_key(vt, "diesel")]["default"]
     total_miles = fleet.vehicle_count * fleet.annual_mileage_per_vehicle
     gallons_consumed = total_miles / mpg
@@ -274,27 +273,24 @@ def _calc_diesel_pathway(inputs: FleetInputPayload) -> Dict[str, Any]:
 
 def _calc_biodiesel_pathway(inputs: FleetInputPayload) -> Dict[str, Any]:
     biodiesel = _BASELINES["biodiesel"]
-    fleet, overrides = inputs.fleet, inputs.overrides
+    fleet = inputs.fleet
     vt = fleet.vehicle_type
 
-    from .assumptions_tracker import tracked_choice, tracked_fx_conversion  # local import avoids load-order coupling
+    from .assumptions_tracker import tracked_fx_conversion  # local import avoids load-order coupling
 
     region_info, province, is_canadian = _region_flags(inputs)
 
     if is_canadian:
         fx = _fx_rate_usd_to_cad()
         capex_vehicle_total = tracked_fx_conversion(biodiesel["capex"][capex_key(vt)], fx) * fleet.vehicle_count
-        # Biodiesel shares the diesel price baseline, same as before this change.
-        ca_price_entry = _CA_REGIONAL_PRICING[province]["diesel"]
-        price_per_gal = tracked_choice(overrides.diesel_price_gal, ca_price_entry, value_key="default_price_per_gal_cad")
         maint_cpm = tracked_fx_conversion(biodiesel["maintenance"][maintenance_key(vt)], fx)
         currency = "CAD"
     else:
         capex_vehicle_total = biodiesel["capex"][capex_key(vt)]["default"] * fleet.vehicle_count
-        price_per_gal = tracked_choice(overrides.diesel_price_gal, biodiesel["fuel_price"]["default_price_gal"])
         maint_cpm = biodiesel["maintenance"][maintenance_key(vt)]["default"]
         currency = "USD"
 
+    price_per_gal = _diesel_price(inputs, province, is_canadian)  # B20 is priced as diesel
     mpg = biodiesel["fuel_economy"][fuel_economy_key(vt, "biodiesel")]["default"]
     total_miles = fleet.vehicle_count * fleet.annual_mileage_per_vehicle
     gallons_consumed = total_miles / mpg
@@ -312,13 +308,22 @@ def _calc_biodiesel_pathway(inputs: FleetInputPayload) -> Dict[str, Any]:
     }
 
 
-def _electricity_rate(inputs: FleetInputPayload, province: str, is_canadian: bool) -> float:
+def _diesel_price(inputs: FleetInputPayload, region_code: str, is_canadian: bool) -> float:
     from .assumptions_tracker import tracked_choice  # local import avoids load-order coupling
 
+    override = inputs.overrides.diesel_price_gal
     if is_canadian:
-        ca_price_entry = _CA_REGIONAL_PRICING[province]["electricity"]
-        return tracked_choice(inputs.overrides.electricity_rate_kwh, ca_price_entry, value_key="default_price_per_kwh_cad")
-    return tracked_choice(inputs.overrides.electricity_rate_kwh, _BASELINES["bev"]["fuel_price"]["default_electricity_rate_usd_kwh"])
+        return tracked_choice(override, _CA_REGIONAL_PRICING[region_code]["diesel"], value_key="default_price_per_gal_cad")
+    return tracked_choice(override, _US_REGIONAL_PRICING[region_code]["diesel"])
+
+
+def _electricity_rate(inputs: FleetInputPayload, region_code: str, is_canadian: bool) -> float:
+    from .assumptions_tracker import tracked_choice  # local import avoids load-order coupling
+
+    override = inputs.overrides.electricity_rate_kwh
+    if is_canadian:
+        return tracked_choice(override, _CA_REGIONAL_PRICING[region_code]["electricity"], value_key="default_price_per_kwh_cad")
+    return tracked_choice(override, _US_REGIONAL_PRICING[region_code]["electricity"])
 
 
 def _calc_bev_pathway(inputs: FleetInputPayload) -> Dict[str, Any]:
