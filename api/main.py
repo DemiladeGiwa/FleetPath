@@ -23,8 +23,7 @@ from api.report_generator import generate_fleet_report_pdf
 logger = logging.getLogger(__name__)
 
 app = FastAPI(title="FleetPath Core Engine API", version="1.0")
-# DISCLOSED CHANGE: the Vite dev server may expose the UI as 127.0.0.1 rather
-# than localhost; allow both explicit local origins so browser requests pass CORS.
+# The Vite dev server can open as localhost or 127.0.0.1.
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
@@ -47,7 +46,6 @@ _DEFAULT_COST_WEIGHT = 0.60
 INTERNAL_ERROR_DETAIL = "The calculation failed on the server. Check the inputs and try again."
 
 
-# DISCLOSED CHANGE: corrected this docstring to match the current USD/CAD behavior.
 class MixedCurrencyError(ValueError):
     """
     Raised when pathways being compared do not all resolve to the same
@@ -101,14 +99,7 @@ def _build_summary_text(
         f"baseline, cutting annual CO2e emissions by {emissions_reduction_pct:.1f}% relative to diesel."
     )
 
-    # DISCLOSED CHANGE (verdict-honesty fix): the utility scorer can select a
-    # winner on blended cost+carbon utility even when that pathway's raw
-    # annualized tco_total is higher than diesel's -- carbon weight alone can
-    # carry it. Silently calling that pathway "wins" without surfacing the
-    # premium contradicts the pathway comparison matrix sitting right below
-    # it in both the UI and the PDF. Disclose the premium explicitly rather
-    # than let the reader infer "wins" means "cheaper."
-    # DISCLOSED CHANGE: refer to "annualized cost" rather than "lifetime cost over the fleet lifecycle"
+    # The blended score can pick a pathway that costs more than diesel, so state the premium.
     if cost_premium > 0:
         base += (
             f" Note: {display_name}'s annualized cost is {_fmt_money(cost_premium, currency)} higher than "
@@ -179,15 +170,7 @@ def _compute_verdict(
             # never comes out ahead of diesel, so there is no payback to report.
             payback_years = 0.0 if annual_opex_savings >= 0 else None
         elif annual_opex_savings > 0:
-            # DISCLOSED CHANGE (payback-horizon fix): incremental_capex /
-            # annual_opex_savings alone can produce a number that LOOKS like
-            # a valid payback but falls outside the fleet's own holding
-            # horizon -- meaning the capex is never actually recouped within
-            # the asset's service life. A payback figure that exceeds
-            # fleet_lifecycle_years is not a real payback; report None
-            # (renders as "no payback within holding period") so
-            # the summary text doesn't claim a payback that can't happen
-            # inside the vehicle's own lifespan.
+            # A payback longer than the holding period is never reached.
             computed_payback = incremental_capex / annual_opex_savings
             if computed_payback > fleet_lifecycle_years:
                 payback_years = None

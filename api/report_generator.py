@@ -69,9 +69,7 @@ _METHODOLOGY_FOOTNOTE = (
 
 
 def _fmt_money(value: float, currency: str) -> str:
-    # DISCLOSED CHANGE (pricing-bug remediation): was a hardcoded "$" with no
-    # currency disclosure. Renders the resolved pathway currency (CAD for
-    # Canadian fleets, USD for US fleets) produced by the calculation engine.
+    # Uses the pathway's own currency: CAD for Canadian fleets, USD for US fleets.
     return f"${round_half_up(value):,} {currency}"
 
 
@@ -227,7 +225,6 @@ def generate_fleet_report_pdf(
     c.drawString(MARGIN, y, "Pathway Comparison")
     y -= 0.24 * inch
 
-    # DISCLOSED CHANGE: use "Annualized TCO" and "Annual CO2e" instead of "Lifetime TCO" and "Lifecycle CO2e"
     columns = [
         ("Fuel Pathway", 0.30),
         ("Annualized TCO", 0.24),

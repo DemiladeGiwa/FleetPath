@@ -193,7 +193,6 @@ export default function StackedBarChart({ data }) {
                     </span>
                   );
                 })}
-                {/* DISCLOSED CHANGE (2e Option 1): clarify that statutory capital incentives are lifetime and already reflected in amortized capital above */}
                 {d.incentives > 0 && (
                   <span style={{ color: COLORS.emeraldDark, fontWeight: 500 }}>
                     Upfront incentives of {formatMoney(d.incentives, d.currency || currency)} (one-time total, not per year) were netted from capital before amortization

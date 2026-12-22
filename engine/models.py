@@ -3,10 +3,7 @@ from typing import List, Literal, Optional, Union
 
 
 class RegionConfig(BaseModel):
-    # DISCLOSED CHANGE (region-code boundary validation): an empty or
-    # 1-character region code previously reached resolve_input_payload()
-    # unvalidated and would fail deeper in the stack rather than at the API
-    # boundary; now rejected with a clean 422.
+    # Rejected at the API boundary unless it is a two-letter code.
     state_prov: str = Field(
         default="IN",
         min_length=2,
@@ -65,11 +62,7 @@ class OverridesConfig(BaseModel):
         ge=0.0,
         description="Optional total upfront grant, in the region's currency; capped at each pathway's upfront capital",
     )
-    # DISCLOSED CHANGE (scoring-policy control): exposes the verdict
-    # scorer's cost/carbon blend weight as a real user input instead of a
-    # silent hardcoded 0.6. None resolves to that same 0.6 default in
-    # api/main.py, so an unset value changes nothing for existing callers.
-    # Represents "weight given to cost"; carbon weight is 1 - this value.
+    # Weight given to cost; carbon gets the rest. None uses the 0.6 default.
     cost_carbon_weight: Optional[float] = Field(
         default=None,
         ge=0.0,

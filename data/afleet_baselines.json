@@ -889,7 +889,7 @@
       "status": "CUTA (Canadian Urban Transit Association) publishes member-only fleet statistics; no public per-mile/per-km maintenance benchmark found for any pathway. Resolved via FX conversion of the US AFLEET defaults."
     },
     "bev_incentive_outside_quebec": {
-      "status": "No automatic federal or provincial BEV purchase incentive found for any Canadian region other than Quebec after a real search pass (Aug 2026). iMHZEV explicitly excludes school buses and public transit. ZETF is a competitive, capped grant program (up to 50% of eligible costs), not an automatic credit, and industry reporting (Mar 2026) indicates it has been exhausted since 2025 with its successor fund's rules not yet published -- not modeled as a result. New Brunswick specifically was checked twice this session; no provincial program exists.",
+      "status": "No automatic federal or provincial BEV purchase incentive found for any Canadian region other than Quebec in an August 2026 search. iMHZEV explicitly excludes school buses and public transit. ZETF is a competitive, capped grant program (up to 50% of eligible costs), not an automatic credit, and industry reporting (Mar 2026) indicates it has been exhausted since 2025 with its successor fund's rules not yet published -- not modeled as a result. No New Brunswick program was found.",
       "affected_param": "REF_INCENTIVE_QC_PETS_BEV_BUS (region-gated to QC only, not a general CA incentive)"
     }
   },

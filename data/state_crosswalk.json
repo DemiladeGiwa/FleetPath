@@ -45,8 +45,7 @@
     "grid_id": "NB",
     "subregion": "NB",
     "cold_climate": true,
-    "country": "CA",
-    "note": "DISCLOSED CHANGE: grid_id previously 'NB_ECCC_CONSUMPTION', which has no matching entry in grid_factors.json. Resolution only worked because subregion is checked first in emissions_calculator.py's lookup. Corrected grid_id to 'NB' to match the real key and remove the silent dependency on lookup order."
+    "country": "CA"
   },
   "ON": {
     "code": "ON",

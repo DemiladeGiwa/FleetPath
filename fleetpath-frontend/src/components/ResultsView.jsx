@@ -109,7 +109,6 @@ export default function ResultsView({
                 minWidth: 180,
               }}
             >
-              {/* DISCLOSED CHANGE: use Annualized TCO instead of Lifetime TCO */}
               <div style={{ fontSize: 11, fontWeight: 600, color: COLORS.slateMuted, textTransform: "uppercase", marginBottom: 2 }}>
                 Annualized TCO ({currency})
               </div>
@@ -174,7 +173,6 @@ export default function ResultsView({
               </div>
             </div>
 
-            {/* DISCLOSED CHANGE: use Annual Emissions instead of Lifetime Emissions */}
             <div style={{ background: COLORS.bgLight, padding: "12px 14px", borderRadius: 6, border: `1px solid ${COLORS.grayBorder}` }}>
               <div style={{ fontSize: 11, fontWeight: 600, color: COLORS.slateMuted, textTransform: "uppercase", marginBottom: 2 }}>
                 Annual Emissions
@@ -297,7 +295,6 @@ export default function ResultsView({
               <thead>
                 <tr>
                   <th style={{ ...cellHeaderStyle, width: "26%" }}>Fuel Pathway</th>
-                  {/* DISCLOSED CHANGE: use Annualized TCO and Annual CO2e in table headers */}
                   <th style={{ ...cellHeaderStyle, width: "22%" }}>Annualized TCO</th>
                   <th style={{ ...cellHeaderStyle, width: "18%" }}>Cost Delta</th>
                   <th style={{ ...cellHeaderStyle, width: "18%" }}>Annual CO₂e</th>

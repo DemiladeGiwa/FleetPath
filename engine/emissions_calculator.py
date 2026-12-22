@@ -19,10 +19,7 @@ _BASELINES: Dict[str, Any] = _load_json("afleet_baselines.json")
 LB_PER_METRIC_TON = 2204.62
 KG_PER_LB = 0.45359237
 
-# DISCLOSED CHANGE (assumptions_tracker integration): previously hardcoded
-# module constants (0.20 / 0.05) with no param_id. Promoted to sourced
-# afleet_baselines.json entries so they are traceable in the assumptions
-# matrix; the numeric values are unchanged.
+# Read from the baselines file so both penalties appear in the assumptions table.
 BEV_COLD_CLIMATE_PENALTY_PCT = _BASELINES["bev"]["climate_adjustment"][
     "cold_climate_efficiency_penalty_pct"
 ].get("default", 0.20)

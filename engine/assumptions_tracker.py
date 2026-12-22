@@ -170,16 +170,7 @@ def _label_for(param_id: str) -> str:
 
 def _entry_from_leaf(leaf: Dict[str, Any], value: Any, is_override: bool = False) -> AssumptionEntry:
     param_id = leaf["param_id"]
-    # DISCLOSED CHANGE (GRID_FACTOR_NB citation fix): the split
-    # source_agency + source_year pair is only present on some baseline
-    # entries. Records that carry a single pre-formatted source_agency
-    # string (e.g. grid_factors.json's Canadian entries, which already bake
-    # the year into the citation text) were falling through to
-    # leaf.get("source", ...) -- a key name that doesn't exist on these
-    # records -- silently discarding the real citation and substituting the
-    # generic default. Added an explicit source_agency-only branch so a
-    # correctly-cited record is never overridden just because it doesn't
-    # also carry a separate source_year field.
+    # Entries cite either source_agency with source_year, source_agency alone, or source.
     has_split_source = "source_agency" in leaf and "source_year" in leaf
     has_agency_only = "source_agency" in leaf
 
@@ -233,20 +224,10 @@ def tracked_choice(override_value: Optional[float], baseline_entry: Dict[str, An
 
 def tracked_fx_conversion(usd_baseline_entry: Dict[str, Any], fx_rate: float, value_key: str = "default") -> float:
     """
-    DISCLOSED CHANGE (pricing-bug remediation, phase 2 of 2): converts a USD
-    AFLEET/NREL baseline entry to CAD via fx_rates.json's dated Bank of
-    Canada rate, for the vehicle-capex, infrastructure-capex, maintenance-
-    CPM, and CNG/hydrogen fuel-price parameters that have no native
-    Canadian benchmark (see canadian_regional_pricing_gaps in
-    afleet_baselines.json for what was searched and came up empty).
+    Converts a USD baseline entry to CAD with the dated rate in fx_rates.json.
 
-    Reading usd_baseline_entry[value_key] passes through TrackedDict's own
-    __getitem__, so the underlying USD baseline entry is logged exactly as
-    it would be for a US-region calculation. This function additionally
-    appends one synthetic entry showing the converted CAD figure and the
-    exact FX rate/date/source used -- so the assumptions matrix shows both
-    numbers side by side (USD baseline -> CAD result), never just the
-    converted figure standing alone with no way to verify the arithmetic.
+    The table lists both the USD entry (logged by the read) and the converted
+    CAD figure with its rate and date, so the arithmetic can be checked.
     """
     usd_value = usd_baseline_entry[value_key]
     cad_value = usd_value * fx_rate

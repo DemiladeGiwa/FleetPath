@@ -21,15 +21,8 @@ def test_zero_and_positive_price_overrides_are_used():
 
 
 def test_electricity_override_changes_bev_cost_and_can_change_winner():
-    # DISCLOSED CHANGE (grid-factor sourcing fix, side effect): the default
-    # region (CA -> CAMX) previously won this scenario for bev due to
-    # CAMX's uncorrected placeholder grid factor (400.0 lb/MWh, vs. the
-    # real EPA eGRID2023 Rev 2 figure of 430.0). With CAMX corrected, cng
-    # already wins the CA baseline, leaving no bev-winning state for the
-    # override to flip away from. QC is used instead: its corrected grid
-    # factor (2.8 lb/MWh, effectively zero-carbon hydro) plus its wired
-    # PETS incentive reliably produce a bev-winning baseline, so the
-    # override's winner-flip effect remains meaningfully testable.
+    # Quebec's near-zero grid factor and PETS rebate give a battery-electric
+    # baseline winner, so a high electricity price can flip it.
     baseline = calculate_fleet_pathways(FleetInputPayload(region=RegionConfig(state_prov="QC")))
     adjusted = calculate_fleet_pathways(
         FleetInputPayload(
@@ -50,7 +43,7 @@ def test_incentive_override_reduces_non_diesel_pathway_cost():
         "bev", FleetInputPayload(overrides=OverridesConfig(incentive_credits_usd=50000.0))
     )
     assert adjusted.incentives_applied == pytest.approx(50000.0)
-    # DISCLOSED CHANGE: user grant is amortized over fleet lifecycle years (12 yr default)
+    # Spread over the 12-year default holding period.
     assert adjusted.tco_total == pytest.approx(baseline.tco_total - (50000.0 / 12.0), abs=0.01)
 
 
@@ -60,7 +53,6 @@ def test_incentive_override_does_not_reduce_diesel_baseline():
         "diesel", FleetInputPayload(overrides=OverridesConfig(incentive_credits_usd=50000.0))
     )
     assert result.incentives_applied == 0.0
-    # DISCLOSED CHANGE: diesel tco_total is not reduced by user incentives
     assert result.tco_total == pytest.approx(baseline_diesel.tco_total, abs=0.01)
 
 
@@ -160,7 +152,6 @@ def test_valid_scenario_request_accepted_with_200():
 
 
 def test_unknown_region_code_rejected_with_400():
-    # DISCLOSED CHANGE: test that unsupported region code ZZ returns HTTP 400 naming the code
     status, body = _send_post_request({"region": {"state_prov": "ZZ"}})
     assert status == 400
     assert "ZZ" in body.get("detail", "")

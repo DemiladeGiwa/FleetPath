@@ -37,35 +37,13 @@ assert INFRA_LIFESPAN_YEARS == 20, "CRITICAL: INFRA_LIFESPAN_YEARS mutated in af
 KG_PER_LB = 0.45359237
 HOURS_PER_YEAR = 8760.0
 
-# DISCLOSED CHANGE (pricing-bug remediation, phase 2 of 2): every pathway now
-# resolves fully to CAD for Canadian regions, closing the currency-mixing gap
-# left open at the end of phase 1. Two citation tiers exist side by side and
-# are labeled distinctly in the assumptions matrix (see assumptions_tracker.py
-# tracked_fx_conversion):
-#   - Native CAD: diesel/electricity pricing, sourced directly from NRCan /
-#     Hydro-Quebec (canadian_regional_pricing in afleet_baselines.json).
-#   - FX-converted: vehicle capex, infrastructure capex, maintenance CPM, and
-#     CNG/hydrogen fuel price. No native Canadian benchmark was found for any
-#     of these after a real search pass (see canadian_regional_pricing_gaps)
-#     -- commercial bus/charger/station pricing is quote-based in both
-#     countries and isn't published, and CUTA's fleet-cost statistics are
-#     member-only. Converted via fx_rates.json, a dated Bank of Canada rate
-#     refreshed offline by scripts/refresh_fx_snapshot.py -- this module
-#     never calls that API itself.
-# US regions are completely unaffected by any of this: currency stays "USD"
-# and every value is read exactly as before.
+# Canadian regions resolve fully to CAD. Diesel and electricity use native CAD
+# prices (canadian_regional_pricing). Vehicle, infrastructure, maintenance, CNG and
+# hydrogen figures have no Canadian benchmark, so they are converted from USD with
+# the dated rate in fx_rates.json. US regions stay in USD.
 
 def _resolve_region(state_prov: str) -> Dict[str, Any]:
-    # DISCLOSED CHANGE (region-resolution consistency fix): previously
-    # returned {} for an unrecognized code, silently defaulting every
-    # downstream is_canadian check to False and applying USD pricing with
-    # no indication anything was wrong. In the full pipeline this was
-    # incidentally caught by bev's emissions calculation (which already
-    # raises UnknownRegionError via get_subregion_for_state), but any
-    # direct call to calculate_pathway_tco -- including several in this
-    # test suite -- bypasses that check entirely. Now raises the same
-    # UnknownRegionError emissions_calculator.py already uses, so both
-    # lookup paths fail identically instead of one being silently lenient.
+    # Unknown codes raise here so direct calls fail the same way as the API.
     state_code = state_prov.strip().upper()
     region_info = _CROSSWALK.get(state_code)
     if region_info is None:
