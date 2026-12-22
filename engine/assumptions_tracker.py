@@ -21,7 +21,13 @@ _FX_RATES_RAW: Dict[str, Any] = json.loads((_DATA_DIR / "fx_rates.json").read_te
 
 # Leaf-value key names used across the three JSON files. Every leaf dict
 # that carries a "param_id" uses exactly one of these as its value key.
-_VALUE_KEYS = {"default", "value", "co2e_lb_per_mwh"}
+_VALUE_KEYS = {
+    "default",
+    "value",
+    "co2e_lb_per_mwh",
+    "default_price_per_gal_cad",
+    "default_price_per_kwh_cad",
+}
 
 _current_tracker: "contextvars.ContextVar[Optional[List[AssumptionEntry]]]" = contextvars.ContextVar(
     "_current_tracker", default=None
@@ -103,11 +109,6 @@ PARAM_LABELS: Dict[str, str] = {
     "REF_CI_B20_GHG": "Biodiesel (B20) Combustion Carbon Intensity",
     "INFRA_LIFESPAN_YEARS": "Infrastructure Amortization Lifespan",
     "REF_BIODIESEL_COLD_MAINTENANCE_MULTIPLIER": "Biodiesel Cold-Climate Maintenance Multiplier",
-    # DISCLOSED CHANGE (pricing-bug remediation, phase 1 of 2): labels for the
-    # canadian_regional_pricing param_ids staged in afleet_baselines.json.
-    # Not yet exercised -- tco_calculator.py doesn't wire these in until
-    # phase 2 (see PHASE 2 INSERTION POINT comments there) -- added now so
-    # the assumptions matrix renders correctly the moment they are.
     "REF_PRICE_DIESEL_CAD_NB": "Diesel Reference Price (New Brunswick)",
     "REF_PRICE_DIESEL_CAD_ON": "Diesel Reference Price (Ontario)",
     "REF_PRICE_DIESEL_CAD_QC": "Diesel Reference Price (Quebec)",
@@ -182,6 +183,8 @@ def _entry_from_leaf(leaf: Dict[str, Any], value: Any, is_override: bool = False
         source_agency = leaf["source_agency"]
     else:
         source_agency = leaf.get("source", "FleetPath Engineering Assumption")
+    if "as_of_date" in leaf:
+        source_agency = f"{source_agency}, {leaf['as_of_date']}"
 
     unit_from_leaf = leaf.get("unit")
     is_co2e_grid_factor = "co2e_lb_per_mwh" in leaf
@@ -400,6 +403,7 @@ def _enable_tracking() -> None:
 
     if not isinstance(_tco._BASELINES, TrackedDict):
         _tco._BASELINES = TrackedDict(_tco._BASELINES)
+        _tco._CA_REGIONAL_PRICING = _tco._BASELINES["canadian_regional_pricing"]
     if not isinstance(_emissions._BASELINES, TrackedDict):
         _emissions._BASELINES = TrackedDict(_emissions._BASELINES)
     if not isinstance(_emissions._GRID_FACTORS, TrackedDict):

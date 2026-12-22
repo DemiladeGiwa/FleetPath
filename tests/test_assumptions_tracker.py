@@ -4,6 +4,8 @@ consulted for a pathway is traceable to a real param_id and source, and
 user overrides are logged distinctly from baseline reads.
 """
 
+import pytest
+
 from engine.models import FleetInputPayload, RegionConfig, FleetConfig, OverridesConfig, ClimateConfig
 from api.main import run_calculation_pipeline
 
@@ -102,3 +104,16 @@ def test_grid_factor_source_agency_uses_real_citation_not_generic_fallback():
     assert grid_factor_entry.source_agency != "FleetPath Engineering Assumption"
     assert "ECCC" in grid_factor_entry.source_agency
     assert "National Inventory Report" in grid_factor_entry.source_agency
+
+
+@pytest.mark.parametrize("province", ["NB", "ON", "QC", "BC", "AB"])
+def test_canadian_energy_prices_are_listed_with_their_source(province):
+    output = run_calculation_pipeline(_build_payload(state_prov=province))
+    listed = {p.fuel_type: {a.param_id: a for a in p.assumptions} for p in output.pathways}
+
+    for fuel_type in ("diesel", "biodiesel"):
+        entry = listed[fuel_type][f"REF_PRICE_DIESEL_CAD_{province}"]
+        assert entry.unit == "CAD/gallon (US)"
+        assert entry.source_agency.startswith("Natural Resources Canada")
+        assert entry.source_agency.endswith("2026-08-18")
+    assert listed["bev"][f"REF_PRICE_ELEC_CAD_{province}"].unit == "CAD/kWh"
